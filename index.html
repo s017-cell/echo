@@ -371,7 +371,7 @@ function renderWelcome(){
       <button class="btn" id="go">進入 Echo</button>
       ${saved?.S?.scenarioId && !saved.S.done ? `<button class="btn ghost" id="resume" style="margin-top:10px">繼續上次的活動</button>`:''}
     </div>
-    <p class="note">📌 活動規則：留言會被老師看到，請勿罵髒話、不要點名或攻擊真實同學、不要留下電話地址等個資。這是一個模擬平台，所有網友與貼文都是虛構的。</p>
+    <p class="note">📌 活動規則：不要留下電話地址等個資。這是一個模擬平台，所有網友與貼文都是虛構的。</p>
   </div>`;
   $('#go').onclick = () => {
     const cls=$('#cls').value.trim(), seat=$('#seat').value.trim(), nick=$('#nick').value.trim();
