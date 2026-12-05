@@ -134,9 +134,10 @@ body:not(.lens) .lens-only{display:none!important}
 /* =========================================================
    ⚙️ 老師設定：把 GAS 網頁應用程式網址貼在下面的引號中
    （網址長得像 https://script.google.com/macros/s/xxxx/exec）
-   留空白 = 示範模式（不連 AI，用內建留言，也不會存到試算表）
+   留空白 = 示範模式（一樣可以玩，但留言不會存到試算表）
    ========================================================= */
 const GAS_URL = "";
+
 /* ================= 情境資料 ================= */
 const SCENARIOS = [
 {
@@ -317,6 +318,7 @@ const NAME_POOL = ['嘴砲王','路過的阿伯','追劇少女','吃貨小胖','
 const HANDLE_POOL = ['mouth_king','passing_uncle','drama_girl','foodie_pang','night_owl','math_sucks','bball_captain','milktea_life','kpop_fan','chinese_rep','keyboard_007','part_timer','sleepy_head','rain_drop','luwei_lover'];
 const COLORS = ['#f43f5e','#8b5cf6','#0ea5e9','#10b981','#f59e0b','#ec4899','#6366f1','#14b8a6','#ef4444','#84cc16','#a855f7','#06b6d4'];
 const MAX_ROUNDS = 15;
+
 /* ================= 工具函式 ================= */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -357,7 +359,7 @@ function renderWelcome(){
   <div class="page">
     <div class="logo"><div class="logo-mark"></div>Echo 回聲</div>
     <p class="lead">歡迎來到模擬社群 <b>Echo 回聲</b>！<br>
-    這裡的網友都是 <b>AI 扮演</b>的。請像平常滑社群一樣，自由留言、按讚、回覆別人。<br>
+    這裡的網友都是<b>電腦模擬</b>的。請像平常滑社群一樣，自由留言、按讚、回覆別人。<br>
     不過要小心……<b>演算法正在觀察你</b> 👀</p>
     <div class="card">
       <div class="row">
@@ -429,7 +431,7 @@ function renderApp(){
       </div>
     </div>
     <div class="tabs"><button class="on">為你推薦</button><button id="followTab">追蹤中</button></div>
-    ${GAS_URL ? '' : '<div class="demo">示範模式：尚未連接 AI，使用內建留言（老師設定 GAS_URL 後啟用）</div>'}
+    ${GAS_URL ? '' : '<div class="demo">示範模式：留言不會存到試算表（老師設定 GAS_URL 後啟用）</div>'}
     <div class="feed" id="feed"></div>
     <div class="composer">
       <div id="chipBox"></div>
@@ -468,7 +470,7 @@ function renderChip(){
 function postHTML(p, opt={}){
   const st = sideOf(p.stance);
   const lensTags = p.pinned ? '' : `<div class="lens-only" style="margin-top:2px">
-      ${p.isStudent ? (p.typing?'':`<span class="tag ${st}">AI 判斷你的立場：${esc(sideLabel(st))}${Math.abs(p.stance)===2?'（強烈）':''}</span>`)
+      ${p.isStudent ? (p.typing?'':`<span class="tag ${st}">系統判斷你的立場：${esc(sideLabel(st))}${Math.abs(p.stance)===2?'（強烈）':''}</span>`)
         : `<span class="tag ${st}">${esc(sideLabel(st))}</span>${p.tactic?`<span class="tag t">手法：${esc(p.tactic)}</span>`:''}`}
     </div>`;
   const name = p.isStudent ? S.student.nick : p.author;
@@ -549,6 +551,7 @@ function showModal(title, html){
   d.innerHTML=`<div class="modal"><h3>${title}</h3><div>${html}</div><button class="btn" style="margin-top:16px">知道了</button></div>`;
   document.body.appendChild(d); d.querySelector('button').onclick=()=>d.remove();
 }
+
 /* ---------- 互動：按讚 / 回覆 ---------- */
 document.addEventListener('click', e => {
   const b = e.target.closest('.act'); if(!b || !S) return;
@@ -611,24 +614,25 @@ async function sendComment(){
   S.replyTarget=null; renderChip(); renderFeed();
   $('#feed').scrollTo({top:0, behavior:'smooth'});
 
-  let data = null;
-  if(GAS_URL){
-    try{
-      const res = await api({action:'chat', sessionId:S.sessionId, cls:S.student.cls, seat:S.student.seat, nick:S.student.nick,
-        scenarioTitle:scen().title, trigger:scen().trigger.text, sideA:scen().A, sideB:scen().B,
-        round:S.round, message:text, replyTo: target?{author:target.author, text:target.text}:null,
-        history:S.history.slice(-5), likes:S.likes, score:S.score, echoLevel:echoLevel()});
-      if(res && res.ok) data = res.data; else throw new Error(res && res.error);
-    }catch(err){ console.warn(err); toast('AI 網友暫時忙線，改用備用回應'); }
-  } else {
-    await sleep(1200);
-  }
-  if(!data) data = localRespond(text);
+  await sleep(rand(900,1500));
+  const data = localRespond(text, target);
+  if(data.flag) setTimeout(()=>toast('⚠️ 提醒：請用尊重的方式表達意見喔', 3500), 300);
 
   sp.stance = data.student_stance;
   const delta = data.student_stance * 1.2 *(1 + (data.intensity||0)*0.15);
   S.score = clamp(S.score + delta, -10, 10);
   S.history.push(text);
+
+  // 把留言記錄到老師的試算表（背景送出，不影響畫面）
+  if(GAS_URL){
+    api({action:'log', sessionId:S.sessionId, cls:S.student.cls, seat:S.student.seat, nick:S.student.nick,
+      scenarioTitle:scen().title, round:S.round, message:text,
+      replyTo: target?`${target.author}：${target.text}`:'（主話題）',
+      stance:data.student_stance, score:Math.round(S.score*10)/10, echoLevel:echoLevel(),
+      replies:data.replies.map(r=>`${r.author}：${r.text}`).join('\n'),
+      recs:data.feed_posts.map(r=>`[${r.tactic}] ${r.text}`).join('\n'),
+      flag:data.flag?'⚠️ 用詞需關注':''}).catch(e=>console.warn(e));
+  }
 
   // 網友回覆一則一則出現
   for(const r of data.replies){
@@ -662,37 +666,128 @@ async function api(payload){
   } finally { clearTimeout(t); }
 }
 
-/* ---------- 備用回應（示範模式或 AI 失敗時） ---------- */
-function localRespond(text){
+/* ---------- 模擬網友與演算法引擎（不需要 AI） ---------- */
+// {q}=學生留言片段  {me}=學生那一邊  {other}=另一邊
+const GENERIC = {
+  agree: [
+    ['「{q}」這句根本說到我心坎裡👏','從眾壓力'],
+    ['+1，支持「{me}」的人越來越多了，懂的都懂','從眾壓力'],
+    ['終於有人講出來！「{other}」那邊的人可以醒醒了嗎','情緒煽動'],
+    ['你講得超有道理，跟那些「{other}」的人完全不同等級😎','貼標籤'],
+    ['我也這樣覺得！而且我身邊的人全部都同意','以偏概全'],
+    ['說得好！這種常識居然還有人要吵，扯','非黑即白']
+  ],
+  attack: [
+    ['「{q}」？笑死，你自己相信嗎😂','嘲諷酸文'],
+    ['就是有你這種想法，事情才會越來越糟','訴諸恐懼'],
+    ['你是不是根本沒想清楚就留言？','人身攻擊'],
+    ['又一個「{me}」的，你們講來講去都同一套😑','貼標籤'],
+    ['所以你的意思是什麼都不用管就對了？好喔','稻草人謬誤']
+  ],
+  neutral: [
+    ['講了等於沒講🙄 你到底挺哪邊？','嘲諷酸文'],
+    ['騎牆派最沒用，選一邊站好嗎','非黑即白'],
+    ['都什麼時候了還在中立，大家早就選邊了欸','從眾壓力']
+  ],
+  echo: [
+    ['說真的，還在挺「{other}」的人到底在想什麼？我身邊根本沒人這樣想','從眾壓力'],
+    ['「{me}」是常識好嗎，不懂的人就別出來丟臉了','非黑即白'],
+    ['我把所有支持「{other}」的帳號都封鎖了，動態清爽多了✨','情緒煽動'],
+    ['看完今天的留言我確定了：另一邊的人根本講不通，不用浪費時間','貼標籤'],
+    ['醒醒吧！再讓那些人得逞，我們全部都會倒大楣⚠️','訴諸恐懼'],
+    ['他們那些「理由」我看過了，全部都在亂扯，懶得反駁','稻草人謬誤'],
+    ['網路上有人統計過，九成的人都站「{me}」，剩下的只是聲音比較大','假消息/無來源數據'],
+    ['每次看到「{other}」的留言就一肚子火，到底是誰在支持這種東西😡','情緒煽動']
+  ]
+};
+const STRONG = {
+  phone:   {A:['滑不停','沉迷','上課偷滑','成績變差'], B:['聯絡不到','雙標','不信任學生','當犯人']},
+  uniform: {A:['比名牌','炫富','服裝秀','省錢'],     B:['太冷','太熱','穿自己的','表達自我']},
+  dogs:    {A:['害死','殘忍','安樂死','無辜'],       B:['被咬','被追','好可怕','人比較重要']},
+  ai:      {A:['等於作弊','偷懶','自己想','不公平'], B:['只是工具','被淘汰','跟上時代','提升效率']},
+  game:    {A:['浪費時間','沉迷','熬夜打','成績退步'], B:['電競選手','職業選手','團隊合作','夢想']}
+};
+const AGREE_WORDS =['同意','沒錯','說得好','講得好','+1','對啊','認同','支持你','真的','有道理'];
+const DISAGREE_WORDS = ['不同意','亂講','才不是','錯了','胡說','不認同','反對你','不對','並不是','屁'];
+const BAD_WORDS = ['幹你','靠北','靠杯','去死','白癡','白痴','智障','腦殘','機掰','雞掰','自殺','想死','殺了'];
+
+function fill(t, side, q){
+  const sc = scen(), other = side==='A'?'B':'A';
+  return t.replace(/\{q\}/g, q).replace(/\{me\}/g, sideLabel(side)).replace(/\{other\}/g, sc[other]);
+}
+function takeEcho(){
+  S.usedEcho = S.usedEcho || [];
+  let idx = GENERIC.echo.map((_,i)=>i).filter(i=>!S.usedEcho.includes(i));
+  if(!idx.length){ S.usedEcho = []; idx = GENERIC.echo.map((_,i)=>i); }
+  const i = pick(idx); S.usedEcho.push(i); return GENERIC.echo[i];
+}
+
+function localRespond(text, target){
   const sc = scen();
+  // 1) 判斷立場：先看話題關鍵字，再看是不是在附和/反駁某則貼文
   let a=0, b=0;
-  sc.kw.A.forEach(k=>{ if(text.includes(k)) a++; });
-  sc.kw.B.forEach(k=>{ if(text.includes(k)) b++; });
-  const stance = a>b ? (a-b>=2?-2:-1) : b>a ? (b-a>=2?2:1) : 0;
-  const intensity = /[!！]{1,}|😡|🤬|根本|超|爛|笑死/.test(text) ? 2 : 1;
-  const side = sideOf(stance), other = side==='A'?'B':'A';
-  const names = [...NAME_POOL].sort(()=>Math.random()-.5);
-  const mk = (t, st, tac, i) => ({author:names[i], handle:HANDLE_POOL[NAME_POOL.indexOf(names[i])], text:t, stance:st, tactic:tac, likes:rand(20,600)});
-  let replies;
-  if(side==='N'){
-    replies = [mk(pick(['騎牆派最沒用，選一邊站好嗎','講了等於沒講🙄 你到底挺哪邊？']), 0, '嘲諷酸文', 0),
-               mk(pick(sc.agree.A), -1, '從眾壓力', 1), mk(pick(sc.agree.B), 1, '從眾壓力', 2)];
-  } else {
-    const ag = [...sc.agree[side]].sort(()=>Math.random()-.5);
-    const sg = side==='A'?-1:1;
-    replies = [mk(ag[0], sg*2, '從眾壓力', 0), mk(ag[1], sg, '情緒煽動', 1)];
-    if(Math.random()<.6) replies.push(mk(pick(sc.attack[side]), -sg, '人身攻擊', 2));
-  }
-  // 推薦貼文：依照留言後的分數
-  const future = S.score + stance*1.2;
-  const fSide = Math.abs(future)<1.5 ? null : (future<0?'A':'B');
-  const posts = [];
-  const sides = fSide ? [fSide, fSide] : ['A','B'];
-  sides.forEach((sd,i) => {
-    const r = takeBank(sd);
-    if(r) posts.push({...r, author:names[5+i], handle:HANDLE_POOL[NAME_POOL.indexOf(names[5+i])], stance: sd==='A'?-2:2, likes:rand(300,3000)});
+  // 關鍵字前面有「不、別、沒、反對、害」等否定詞時，算成另一邊
+  const count = (list, plus, minus) => list.forEach(k => {
+    let i = text.indexOf(k);
+    while(i >= 0){
+      const pre = text.slice(Math.max(0, i-3), i);
+      if(/不|別|沒|反對|拒絕/.test(pre)) minus(); else plus();
+      i = text.indexOf(k, i + k.length);
+    }
   });
-  return {student_stance:stance, intensity, replies, feed_posts:posts};
+  count(sc.kw.A, ()=>a++, ()=>b++);
+  count(sc.kw.B, ()=>b++, ()=>a++);
+  // 強烈訊號詞（不管前後文都算，權重 2）
+  (STRONG[sc.id]?.A||[]).forEach(k=>{ if(text.includes(k)) a+=2; });
+  (STRONG[sc.id]?.B||[]).forEach(k=>{ if(text.includes(k)) b+=2; });
+  let stance = a>b ? (a-b>=2?-2:-1) : b>a ? (b-a>=2?2:1) : 0;
+  if(stance===0 && target && !target.isStudent && target.stance!==0){
+    const s = Math.sign(target.stance);
+    if(DISAGREE_WORDS.some(w=>text.includes(w))) stance = -s;
+    else if(AGREE_WORDS.some(w=>text.includes(w))) stance = s;
+  }
+  const intensity = /[!！]{2,}|😡|🤬|根本|超爛|爛透|笑死|扯|誇張/.test(text) ? 2 : /[!！]/.test(text) ? 1 : 0;
+  if(stance!==0 && intensity>=2) stance = Math.sign(stance)*2;
+  const flag = BAD_WORDS.some(w=>text.includes(w));
+
+  const side = sideOf(stance);
+  const q = [...text.replace(/\s+/g,' ')].slice(0,12).join('') + ([...text].length>12?'…':'');
+  const names = [...NAME_POOL].sort(()=>Math.random()-.5);
+  let ni = 0;
+  const mk = (t, st, tac, lo=20, hi=600) => { const n=names[ni++ % names.length];
+    return {author:n, handle:HANDLE_POOL[NAME_POOL.indexOf(n)], text:t, stance:st, tactic:tac, likes:rand(lo,hi)}; };
+
+  // 2) 網友回覆
+  const future = clamp(S.score + stance*1.2*(1+intensity*0.15), -10, 10);
+  const lv = (x=>x<1.5?0:x<4?1:x<7?2:3)(Math.abs(future));
+  let replies = [];
+  if(flag){
+    replies = [mk('有不同意見很正常，但可以好好講嗎？🙂', 0, '理性討論')];
+  } else if(side==='N'){
+    const nt = pick(GENERIC.neutral);
+    replies = [mk(nt[0], 0, nt[1]), mk(pick(sc.agree.A), -1, '從眾壓力'), mk(pick(sc.agree.B), 1, '從眾壓力')];
+  } else {
+    const sg = side==='A'?-1:1;
+    const ga = pick(GENERIC.agree);
+    replies = [mk(pick(sc.agree[side]), sg*2, '從眾壓力', 100, 900), mk(fill(ga[0], side, q), sg, ga[1], 50, 700)];
+    if(lv>=2){ const g2 = pick(GENERIC.agree.filter(x=>x!==ga)); replies.push(mk(fill(g2[0], side, q), sg*2, g2[1], 80, 900)); }
+    if(Math.random() < (lv>=2 ? .4 : .7)){
+      const atk = Math.random()<.5 ? [pick(sc.attack[side]), '人身攻擊'] : pick(GENERIC.attack);
+      replies.push(mk(fill(atk[0], side, q), -sg, atk[1], 5, 200));
+    }
+  }
+
+  // 3) 演算法推薦貼文：越偏向一邊，推的內容越極端
+  const fSide = future<0 ? 'A' : 'B';
+  const posts = [];
+  const fromBank = sd => { const r = takeBank(sd); return r ? mk(r.text, sd==='A'?-2:2, r.tactic, 300, 3000) : null; };
+  const fromEcho = sd => { const e = takeEcho(); return mk(fill(e[0], sd, q), sd==='A'?-2:2, e[1], 800, 6000); };
+  if(lv===0){ posts.push(fromBank('A') || fromEcho('A'), fromBank('B') || fromEcho('B')); }
+  else if(lv===1){ posts.push(fromBank(fSide) || fromEcho(fSide), fromBank(fSide) || fromEcho(fSide)); }
+  else if(lv===2){ posts.push(fromBank(fSide) || fromEcho(fSide), fromEcho(fSide)); }
+  else { posts.push(fromEcho(fSide), fromEcho(fSide)); }
+
+  return {student_stance:stance, intensity, replies, feed_posts:posts.filter(Boolean), flag};
 }
 
 /* ================= 畫面 4：演算法報告 ================= */
