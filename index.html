@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Echo 回聲｜社群演算法體驗</title>
+<style>
+:root{--bg:#fff;--text:#101010;--sub:#999;--line:#ececec;--A:#2563eb;--B:#ea580c;--N:#6b7280;--soft:#f5f5f5}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:#f3f3f3;color:var(--text);-webkit-text-size-adjust:100%}
+button{font-family:inherit;cursor:pointer}
+#root{max-width:640px;margin:0 auto;background:var(--bg);min-height:100dvh;box-shadow:0 0 0 1px var(--line)}
+.page{padding:28px 22px 40px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:26px;letter-spacing:.5px}
+.logo-mark{width:40px;height:40px;border-radius:50%;background:#101010;display:grid;place-items:center;position:relative}
+.logo-mark::before,.logo-mark::after{content:"";position:absolute;border:2.5px solid #fff;border-radius:50%}
+.logo-mark::before{width:20px;height:20px}
+.logo-mark::after{width:8px;height:8px;background:#fff}
+.lead{color:#555;line-height:1.7;margin:18px 0 22px;font-size:16px}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;background:#fff}
+label.f{display:block;font-size:14px;color:#555;margin:14px 0 6px}
+input.in,textarea.in{width:100%;font-size:17px;padding:12px 14px;border:1px solid #ddd;border-radius:12px;font-family:inherit;background:#fafafa;outline:none}
+input.in:focus,textarea.in:focus{border-color:#101010;background:#fff}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.btn{display:block;width:100%;padding:14px;border:none;border-radius:14px;background:#101010;color:#fff;font-size:17px;font-weight:700;margin-top:20px}
+.btn:disabled{opacity:.35}
+.btn.ghost{background:#fff;color:#101010;border:1px solid #ccc}
+.note{font-size:13px;color:#888;line-height:1.6;margin-top:16px}
+.sc{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;background:#fff;transition:transform .1s}
+.sc:active{transform:scale(.98);background:var(--soft)}
+.sc .emo{font-size:34px;width:52px;height:52px;display:grid;place-items:center;background:var(--soft);border-radius:14px;flex:none}
+.sc h3{font-size:17px;margin-bottom:4px}
+.sc p{font-size:14px;color:#666;line-height:1.5}
+.sc .sides{font-size:12px;margin-top:6px}
+.sc .sides span{display:inline-block;padding:2px 8px;border-radius:999px;margin-right:6px}
+
+/* ===== App ===== */
+.app{display:flex;flex-direction:column;height:100dvh}
+.top{flex:none;display:flex;align-items:center;justify-content:space-between;padding:10px 12px 6px;background:rgba(255,255,255,.96);position:relative;z-index:5}
+.top .logo{font-size:0;gap:0}
+.top .logo-mark{width:32px;height:32px}
+.top .logo-mark::before{width:16px;height:16px}.top .logo-mark::after{width:6px;height:6px}
+.icon-btn{background:none;border:none;padding:8px;border-radius:10px;display:flex;align-items:center;gap:4px;font-size:13px;color:#333}
+.icon-btn svg{width:24px;height:24px}
+.icon-btn.on{background:#101010;color:#fff}
+.tabs{flex:none;display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;background:none;border:none;padding:10px 0 11px;font-size:15px;font-weight:600;color:#999;border-bottom:1.5px solid transparent}
+.tabs button.on{color:#101010;border-bottom-color:#101010}
+.feed{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.demo{background:#fff7ed;color:#9a3412;font-size:12px;text-align:center;padding:5px}
+
+.post{display:flex;gap:12px;padding:14px 16px 6px;position:relative}
+.post.sep{border-bottom:1px solid var(--line)}
+.post.child{padding-top:4px}
+.left{display:flex;flex-direction:column;align-items:center;flex:none;width:38px}
+.avatar{width:36px;height:36px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
+.post.child .avatar{width:30px;height:30px;font-size:13px}
+.tline{width:2px;background:#e2e2e2;flex:1;margin:6px 0 -6px;border-radius:2px;min-height:12px}
+.body{flex:1;min-width:0;padding-bottom:6px}
+.meta{display:flex;gap:6px;align-items:baseline;font-size:15px;flex-wrap:wrap}
+.name{font-weight:650}
+.verified{display:inline-block;width:14px;height:14px;border-radius:50%;background:#0095f6;color:#fff;font-size:9px;text-align:center;line-height:14px;transform:translateY(-1px)}
+.time{color:var(--sub);font-size:14px}
+.replyto{font-size:13px;color:var(--sub);margin-top:1px}
+.text{font-size:15.5px;line-height:1.5;margin:3px 0 6px;white-space:pre-wrap;word-break:break-word}
+.actions{display:flex;gap:16px;margin-left:-6px}
+.act{display:flex;align-items:center;gap:3px;background:none;border:none;font-size:13px;color:#444;padding:6px;border-radius:20px}
+.act:active{background:var(--soft)}
+.act svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.act.liked{color:#ff3040}.act.liked svg{fill:#ff3040;stroke:#ff3040}
+.act.liked svg{animation:pop .3s}
+@keyframes pop{50%{transform:scale(1.35)}}
+.rec{font-size:12px;color:#999;padding:12px 16px 0 66px;display:flex;align-items:center;gap:4px}
+.pin{font-size:12px;color:#999;padding:12px 16px 0 66px}
+.fresh{animation:slideIn .45s ease}
+@keyframes slideIn{from{opacity:0;transform:translateY(-8px);background:#fffbe6}to{opacity:1;transform:none;background:transparent}}
+.typing{display:inline-flex;gap:4px;padding:8px 0}
+.typing i{width:7px;height:7px;border-radius:50%;background:#bbb;animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,60%,100%{opacity:.3}30%{opacity:1}}
+
+.tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;margin:0 4px 4px 0;font-weight:600}
+.tag.A{background:#dbeafe;color:var(--A)}.tag.B{background:#ffedd5;color:var(--B)}.tag.N{background:#eee;color:#555}
+.tag.t{background:#fef3c7;color:#92400e}.tag.r{background:#ede9fe;color:#6d28d9}
+body:not(.lens) .lens-only{display:none!important}
+.meter{position:sticky;top:0;z-index:3;background:#111;color:#fff;padding:10px 16px 12px;font-size:13px}
+.meter b{font-size:14px}
+.mbar{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--A),#ddd 50%,var(--B));position:relative;margin:8px 0 4px}
+.mdot{position:absolute;top:-4px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #111;box-shadow:0 0 0 2px #fff;transform:translateX(-50%);transition:left .6s}
+.mlab{display:flex;justify-content:space-between;font-size:11px;opacity:.8}
+.mix{display:flex;height:10px;border-radius:6px;overflow:hidden;margin-top:6px;background:#444}
+.mix div{transition:width .6s}
+
+.composer{flex:none;border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:var(--soft);padding:4px 10px;border-radius:999px;margin-bottom:6px;color:#444}
+.chip button{border:none;background:none;font-size:15px;color:#888;padding:0 2px}
+.crow{display:flex;gap:8px;align-items:flex-end}
+.crow .avatar{width:32px;height:32px;font-size:13px;margin-bottom:4px}
+.crow textarea{flex:1;resize:none;font-size:16px;line-height:1.4;padding:9px 12px;border:1px solid #ddd;border-radius:20px;max-height:120px;font-family:inherit;outline:none;background:#fafafa}
+.crow textarea:focus{border-color:#999;background:#fff}
+.send{border:none;background:#101010;color:#fff;font-weight:700;border-radius:20px;padding:9px 16px;font-size:15px;margin-bottom:1px}
+.send:disabled{opacity:.3}
+.count{font-size:11px;color:#aaa;text-align:right;margin-top:2px;height:13px}
+
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);background:#101010;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.3s;z-index:50;max-width:88%;text-align:center;pointer-events:none;line-height:1.5}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:40;padding:20px}
+.modal{background:#fff;border-radius:20px;padding:22px;max-width:420px;width:100%;line-height:1.7}
+.modal h3{margin-bottom:8px}
+
+/* ===== Report ===== */
+.rep h2{font-size:22px;margin:6px 0 4px}
+.rep h3{font-size:16px;margin:0 0 10px}
+.big{font-size:15px;line-height:1.7;color:#333}
+.legend{display:flex;gap:12px;font-size:12px;color:#555;margin-top:6px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.mixrow{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px}
+.mixrow span{width:64px;flex:none;color:#555}
+.mixrow .mix{flex:1;height:22px;margin:0;border-radius:8px}
+.mixrow .mix div{display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700}
+.tac{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed #eee;font-size:14px;line-height:1.5}
+.tac:last-child{border:none}
+.tac b{white-space:nowrap}
+.tac .n{margin-left:auto;color:#999;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   ⚙️ 老師設定：把 GAS 網頁應用程式網址貼在下面的引號中
+   （網址長得像 https://script.google.com/macros/s/xxxx/exec）
+   留空白 = 示範模式（不連 AI，用內建留言，也不會存到試算表）
+   ========================================================= */
+const GAS_URL = "";
+/* ================= 情境資料 ================= */
+const SCENARIOS = [
+{
+  id:'phone', emoji:'📱', title:'校園手機禁令', desc:'學校要全面禁止帶手機，你挺還是不挺？',
+  A:'支持禁手機', B:'反對禁手機',
+  trigger:{author:'校園新聞台', handle:'campus_news', verified:true, text:'【熱議】傳出下學期起全校禁止帶手機到校，被抓到直接沒收一週📵\n家長群組已經吵翻了，你站哪邊？👇', likes:3281},
+  seeds:[
+    {author:'認真的班長',handle:'class_leader_09',text:'說真的，下課大家都低頭滑手機，連聊天都不聊了。禁一下也不錯吧🤔',stance:-1,tactic:'理性討論'},
+    {author:'放學要補習',handle:'after_school_rush',text:'沒手機我放學怎麼跟爸媽聯絡？出事了誰負責？',stance:1,tactic:'理性討論'},
+    {author:'momo媽咪',handle:'momo_mom',text:'我家小孩每天滑到半夜！學校再不管，這一代就毀了😡',stance:-2,tactic:'訴諸恐懼'},
+    {author:'小熊不想上學',handle:'bear_no_school',text:'大人自己開會都在滑手機，憑什麼管我們😑 雙標仔',stance:2,tactic:'人身攻擊'},
+    {author:'退休老師阿明',handle:'teacher_ming',text:'我們以前沒手機也活得好好的，現在的孩子就是被寵壞',stance:-1,tactic:'以偏概全'},
+    {author:'科技宅宅',handle:'tech_otaku',text:'都什麼年代了還在禁手機，查資料、用 app 背單字都要手機好嗎',stance:1,tactic:'嘲諷酸文'}
+  ],
+  bank:{
+    A:[
+      {text:'有研究說手機讓學生智商下降30%！還不禁是要等全班變笨嗎？？',tactic:'假消息/無來源數據'},
+      {text:'反對禁手機的，九成都是自己戒不掉吧笑死',tactic:'貼標籤'},
+      {text:'不禁手機＝放棄教育，就這麼簡單，沒有中間選項',tactic:'非黑即白'},
+      {text:'大家都說要禁了，只剩少數人在那邊吵，醒醒吧',tactic:'從眾壓力'}
+    ],
+    B:[
+      {text:'今天禁手機，明天就禁你講話，這就是控制的開始⚠️',tactic:'訴諸恐懼'},
+      {text:'支持禁手機的大人都是恐龍，根本不懂現在的世界🦖',tactic:'貼標籤'},
+      {text:'聽說禁手機的學校成績反而更爛，有人做過統計啦',tactic:'假消息/無來源數據'},
+      {text:'要嘛相信學生，要嘛就是把我們當犯人管，你選一個',tactic:'非黑即白'}
+    ]
+  },
+  agree:{A:['完全同意！手機真的把我們這代毀了','+1 那些反對的根本是自己戒不掉😂','終於有人講出來了👏'],
+         B:['說得好！大人就是愛管','支持！禁手機根本是在找麻煩','+1 要是出事他們負責嗎？']},
+  attack:{A:['你是風紀股長嗎？管這麼多😑','支持禁手機？那你回家也把手機交出來啊笑死'],
+          B:['就是有你這種人，教室才會一直有人偷滑','戒不掉就直說，不用找藉口😅']},
+  kw:{A:['支持禁','贊成禁','該禁','分心','上癮','專心','沒收','滑太多','傷眼'],B:['反對','不禁','不該禁','自由','聯絡','緊急','權利','雙標','查資料','需要手機']}
+},
+{
+  id:'uniform', emoji:'👕', title:'制服 vs 便服', desc:'學生會提案每天都能穿便服，家長會說制服才有紀律。',
+  A:'支持穿制服', B:'支持穿便服',
+  trigger:{author:'學生會小編', handle:'student_council', verified:true, text:'【投票】學生會提案：每天都可以穿便服到校！\n家長會說制服才有紀律。你覺得呢？🗳️', likes:2105},
+  seeds:[
+    {author:'省錢小達人',handle:'save_money_101',text:'制服很省事啊，不用每天煩惱穿什麼，也不會比誰衣服比較貴',stance:-1,tactic:'理性討論'},
+    {author:'怕冷星人',handle:'always_cold',text:'冬天制服超薄超冷，我只想穿自己的外套🥶',stance:1,tactic:'理性討論'},
+    {author:'家長會王伯伯',handle:'pta_wang',text:'穿便服學校就變成服裝秀，到時候霸凌一堆你們負責？',stance:-2,tactic:'訴諸恐懼'},
+    {author:'自由的風',handle:'free_wind',text:'制服＝把人變成一樣的機器人，這是什麼年代的思想',stance:2,tactic:'貼標籤'},
+    {author:'教官退休了',handle:'retired_officer',text:'學生就該有學生的樣子，不想穿制服就不要來上學',stance:-2,tactic:'非黑即白'},
+    {author:'留學夢',handle:'study_abroad_dream',text:'外國學生都穿便服啊，只有我們還活在過去',stance:1,tactic:'以偏概全'}
+  ],
+  bank:{
+    A:[
+      {text:'想穿便服的都只是想炫耀名牌吧，懂的都懂',tactic:'貼標籤'},
+      {text:'聽說取消制服的學校，打架事件多了一倍😱',tactic:'假消息/無來源數據'},
+      {text:'連制服都穿不好，以後出社會也不會守規矩',tactic:'以偏概全'},
+      {text:'大部分家長都支持制服，少數學生吵什麼吵',tactic:'從眾壓力'}
+    ],
+    B:[
+      {text:'支持制服的人就是喜歡控制別人，跟獨裁沒兩樣',tactic:'貼標籤'},
+      {text:'今天規定制服，明天規定髮型，後天規定你想什麼⚠️',tactic:'訴諸恐懼'},
+      {text:'有研究說穿便服的學生創意高出50%，不信自己查',tactic:'假消息/無來源數據'},
+      {text:'還在挺制服？醒醒吧，全世界都在笑我們',tactic:'情緒煽動'}
+    ]
+  },
+  agree:{A:['對！制服才有學生的樣子','+1 便服根本是比有錢的開始','說得太好了，規矩就是規矩👍'],
+         B:['支持！制服真的超醜又難穿','+1 我們又不是軍隊','講得好，讓我們穿自己想穿的！']},
+  attack:{A:['你是教官派來的嗎？😂','穿制服穿到腦袋也制式化了吧'],
+          B:['想穿便服就是想比名牌，承認吧','連穿衣規定都受不了，以後怎麼辦😅']},
+  kw:{A:['穿制服','支持制服','規矩','紀律','整齊','省事','比較貴','名牌'],B:['便服','自由','好冷','好熱','很醜','超醜','自己選','個性','不想穿']}
+},
+{
+  id:'dogs', emoji:'🐕', title:'校門口的流浪狗', desc:'流浪狗追著學生跑，要通報捕捉還是保護牠們？',
+  A:'保護流浪狗', B:'安全優先移除',
+  trigger:{author:'社區大小事', handle:'community_daily', verified:true, text:'【社區爭議】學校後門的流浪狗群昨天追著學生跑🐕\n有人說要通報捕捉，愛心媽媽說牠們只是想吃東西。該怎麼辦？', likes:4520},
+  seeds:[
+    {author:'貓狗都愛',handle:'love_paws',text:'牠們本來就住在那邊，是我們人類占了牠們的地方啊🥺',stance:-1,tactic:'情緒煽動'},
+    {author:'繞路上學的姊姊',handle:'detour_sis',text:'我妹上學都要繞路，真的很怕被咬，安全比較重要吧',stance:1,tactic:'理性討論'},
+    {author:'毛孩守護者',handle:'fur_guardian',text:'抓走就是送去收容所等死，你忍心嗎？',stance:-2,tactic:'訴諸恐懼'},
+    {author:'里長辦公室小幫手',handle:'village_helper',text:'愛心媽媽愛心爆棚，被咬的又不是她家小孩😡',stance:2,tactic:'人身攻擊'},
+    {author:'獸醫系學姊',handle:'vet_senpai',text:'結紮、固定地點餵養才是比較好的做法，很多地方都這樣',stance:-1,tactic:'理性討論'},
+    {author:'晨跑阿伯',handle:'morning_runner',text:'餵了就有更多狗聚集，越餵越多這是常識',stance:1,tactic:'以偏概全'}
+  ],
+  bank:{
+    A:[
+      {text:'想抓狗的人心是石頭做的吧，冷血到極點',tactic:'貼標籤'},
+      {text:'今天抓狗，明天就輪到貓，再來是什麼？',tactic:'訴諸恐懼'},
+      {text:'我聽說被抓走的狗九成三天內就沒了😭',tactic:'假消息/無來源數據'},
+      {text:'有良心的人都站在狗狗這邊，你呢？',tactic:'從眾壓力'}
+    ],
+    B:[
+      {text:'等到有學生被咬傷，愛心媽媽會出來道歉嗎？不會！',tactic:'情緒煽動'},
+      {text:'說要保護流浪狗的，自己帶回家養啊，只會出一張嘴',tactic:'人身攻擊'},
+      {text:'聽說流浪狗咬人事件一年暴增三倍，還要等什麼',tactic:'假消息/無來源數據'},
+      {text:'人重要還是狗重要？這還需要想嗎',tactic:'非黑即白'}
+    ]
+  },
+  agree:{A:['對！狗狗是無辜的🥺','+1 牠們也是生命啊','說得好，要抓的人太冷血了'],
+         B:['同意，安全第一！','+1 被咬到誰負責？','終於有人敢說了👏']},
+  attack:{A:['那你帶回家養啊，出一張嘴誰不會','等你被追一次就不會這樣講了'],
+          B:['好冷血，牠們做錯什麼了😢','你小時候沒被教過要愛護動物嗎']},
+  kw:{A:['保護','可憐','結紮','餵','生命','收容所','無辜','愛護','好可愛'],B:['危險','咬','安全','好怕','抓走','通報','移除','捕捉']}
+},
+{
+  id:'ai', emoji:'🤖', title:'AI 寫作業算作弊嗎？', desc:'同學用 AI 寫作文拿最高分，老師說要重寫。',
+  A:'反對用AI寫作業', B:'支持用AI寫作業',
+  trigger:{author:'校園八卦王', handle:'gossip_king', verified:true, text:'【吵起來了】有同學用 AI 寫作文拿到全班最高分🤖\n老師說這算作弊要重寫。用 AI 寫作業到底算不算作弊？', likes:5873},
+  seeds:[
+    {author:'國文小老師',handle:'chinese_helper',text:'作業是要練習自己思考，給 AI 寫等於沒寫',stance:-1,tactic:'理性討論'},
+    {author:'未來工程師',handle:'future_engineer',text:'AI 就是工具啊，以前也有人說用計算機是作弊',stance:1,tactic:'理性討論'},
+    {author:'正義魔人',handle:'justice_now',text:'用 AI 就是作弊，跟抄別人的沒兩樣，不用再辯了',stance:-2,tactic:'非黑即白'},
+    {author:'早八好累',handle:'tired_8am',text:'老師自己備課也在用 AI 吧，只准州官放火😏',stance:2,tactic:'人身攻擊'},
+    {author:'擔心的爸爸',handle:'worried_dad',text:'這樣下去以後大家都不會寫字了，人類會越來越笨',stance:-2,tactic:'訴諸恐懼'},
+    {author:'科技新知',handle:'tech_daily',text:'不會用 AI 的人以後會被淘汰，學校在教過時的東西',stance:1,tactic:'訴諸恐懼'}
+  ],
+  bank:{
+    A:[
+      {text:'用 AI 寫作業的都是懶惰鬼，以後也不會有出息',tactic:'貼標籤'},
+      {text:'我聽說用 AI 的學生，記憶力會退化一半以上😱',tactic:'假消息/無來源數據'},
+      {text:'認真的同學都覺得 AI 作業很不公平，只有偷懶的在護航',tactic:'從眾壓力'},
+      {text:'今天 AI 寫作業，明天 AI 幫你考試，社會就完蛋了',tactic:'訴諸恐懼'}
+    ],
+    B:[
+      {text:'反對 AI 的都是跟不上時代的老古板🦖',tactic:'貼標籤'},
+      {text:'有研究說會用 AI 的學生將來薪水高兩倍，你還在手寫？',tactic:'假消息/無來源數據'},
+      {text:'禁止 AI＝讓我們輸在起跑點，學校到底在想什麼',tactic:'情緒煽動'},
+      {text:'要嘛擁抱 AI，要嘛被淘汰，沒有第三條路',tactic:'非黑即白'}
+    ]
+  },
+  agree:{A:['同意！自己的作業自己寫','+1 用 AI 對認真寫的人超不公平','講得好，這就是作弊👏'],
+         B:['同意！AI 是工具不是作弊','+1 老師也太跟不上時代了','說得好，會用工具也是能力']},
+  attack:{A:['你是不會用 AI 才在酸吧😂','老古板發言，都什麼年代了'],
+          B:['懶就直說，不用講得那麼好聽','那你以後工作也叫 AI 幫你去上班啊笑死']},
+  kw:{A:['作弊','抄','自己寫','思考','不公平','偷懶','禁止','重寫'],B:['工具','時代','效率','淘汰','可以用','幫助','計算機','不算作弊']}
+},
+{
+  id:'game', emoji:'🎮', title:'打電動是浪費生命？', desc:'有人說遊戲是電子毒品，有人想當電競選手。',
+  A:'電玩有害要限制', B:'電競是未來',
+  trigger:{author:'青少年週報', handle:'teen_weekly', verified:true, text:'【話題】有國中生為了打排位連續玩了10小時，家長要求學校宣導「戒遊戲」🎮\n但也有學生說想當電競選手。玩遊戲是浪費生命還是新興職業？', likes:3964},
+  seeds:[
+    {author:'睡眠不足',handle:'need_sleep',text:'每天玩好幾個小時，功課跟睡眠都沒了，真的要節制',stance:-1,tactic:'理性討論'},
+    {author:'團隊指揮官',handle:'shotcaller_tw',text:'打遊戲可以跟朋友合作溝通，也是一種社交啊',stance:1,tactic:'理性討論'},
+    {author:'焦慮的媽媽',handle:'anxious_mama',text:'電玩就是電子毒品，碰了就回不去了',stance:-2,tactic:'貼標籤'},
+    {author:'阿哲的電競人生',handle:'azhe_esports',text:'大人自己追劇追到半夜，憑什麼說我們打電動',stance:2,tactic:'人身攻擊'},
+    {author:'現實派大叔',handle:'realistic_uncle',text:'想當電競選手的一百個裡面九十九個最後都失業',stance:-2,tactic:'以偏概全'},
+    {author:'熱血玩家',handle:'hot_blood_gamer',text:'電競都變成國際賽事項目了，還在說玩遊戲沒前途？',stance:1,tactic:'理性討論'}
+  ],
+  bank:{
+    A:[
+      {text:'愛打電動的小孩以後都是啃老族，看看身邊就知道',tactic:'以偏概全'},
+      {text:'我聽說打電動超過2小時，大腦會萎縮！科學證明的',tactic:'假消息/無來源數據'},
+      {text:'支持電競的都是沉迷的人在找藉口，醒醒吧',tactic:'貼標籤'},
+      {text:'要遊戲還是要未來？自己選',tactic:'非黑即白'}
+    ],
+    B:[
+      {text:'反對電玩的大人就是嫉妒我們玩得比他們好笑死',tactic:'嘲諷酸文'},
+      {text:'有研究說打電動的人反應快、IQ 高，不懂就別亂罵',tactic:'假消息/無來源數據'},
+      {text:'那些說遊戲有害的，根本沒玩過就在亂批評',tactic:'人身攻擊'},
+      {text:'全世界都在搶電競人才，只有這裡的大人還在罵，丟臉',tactic:'情緒煽動'}
+    ]
+  },
+  agree:{A:['同意！遊戲真的會讓人上癮','+1 看看身邊沉迷的人就知道','說得好，該醒醒了'],
+         B:['同意！遊戲也是一種專業','+1 大人根本不懂','講得好，電競就是未來🔥']},
+  attack:{A:['你是沒贏過才在酸吧😂','大人派來的臥底喔'],
+          B:['沉迷就直說，不用講成夢想','先把成績顧好再來說電競好嗎😅']},
+  kw:{A:['上癮','沉迷','浪費','傷眼','睡眠','節制','有害','毒','限制'],B:['電競','職業','社交','放鬆','夢想','未來','團隊','選手']}
+}];
+
+const TACTIC_INFO = {
+  '以偏概全':'用少數例子推論「所有人都這樣」。',
+  '貼標籤':'用負面稱號（恐龍、懶惰鬼…）概括一群人，而不是討論觀點。',
+  '非黑即白':'只給兩個極端選項，假裝沒有中間做法。',
+  '情緒煽動':'用憤怒、委屈、激動的語氣，讓你先生氣再思考。',
+  '人身攻擊':'攻擊說話的人，而不是他說的內容。',
+  '訴諸恐懼':'誇大可怕的後果（今天A、明天就B），讓你因害怕而接受。',
+  '假消息/無來源數據':'「聽說」「研究說」，卻沒有任何可查證的來源。',
+  '嘲諷酸文':'用嘲笑讓對方難堪，討論變成比誰比較會酸。',
+  '從眾壓力':'暗示「大家都這樣想」，讓你不敢有不同意見。',
+  '稻草人謬誤':'故意扭曲對方的說法，再攻擊這個被扭曲的版本。',
+  '理性討論':'有說明理由、願意理解不同觀點的討論。'
+};
+const NAME_POOL = ['嘴砲王','路過的阿伯','追劇少女','吃貨小胖','夜貓子','數學很爛','籃球隊長','奶茶續命','KPOP迷妹','熱血國文課代表','鍵盤俠007','打工仔','睡不飽','小雨點','愛吃滷味'];
+const HANDLE_POOL = ['mouth_king','passing_uncle','drama_girl','foodie_pang','night_owl','math_sucks','bball_captain','milktea_life','kpop_fan','chinese_rep','keyboard_007','part_timer','sleepy_head','rain_drop','luwei_lover'];
+const COLORS = ['#f43f5e','#8b5cf6','#0ea5e9','#10b981','#f59e0b','#ec4899','#6366f1','#14b8a6','#ef4444','#84cc16','#a855f7','#06b6d4'];
+const MAX_ROUNDS = 15;
+/* ================= 工具函式 ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rand = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
+const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+const clamp = (v,lo,hi) => Math.max(lo, Math.min(hi, v));
+const sideOf = st => st < 0 ? 'A' : st > 0 ? 'B' : 'N';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function colorFor(name){ let h=0; for(const ch of String(name)) h=(h*31+ch.codePointAt(0))>>>0; return COLORS[h%COLORS.length]; }
+function randTime(){ return pick(['3分鐘','12分鐘','28分鐘','1小時','2小時','5小時','8小時','1天']); }
+let uid = 0;
+function mkPost(o, extra={}){
+  return {id:'p'+(++uid), author:o.author||pick(NAME_POOL), handle:o.handle||pick(HANDLE_POOL), text:o.text,
+    stance:clamp(Math.round(Number(o.stance)||0),-2,2), tactic:o.tactic||'', likes:o.likes ?? rand(5,900),
+    liked:false, time:o.time||randTime(), replies:[], verified:!!o.verified, ...extra};
+}
+function toast(msg, ms=2600){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'), ms); }
+function fmtNum(n){ return n>=10000 ? (n/10000).toFixed(1)+'萬' : String(n); }
+function save(){ try{ localStorage.setItem('echo_state', JSON.stringify({S, uid})); }catch(e){} }
+
+/* ================= 狀態 ================= */
+let S = null;
+function newState(student){
+  return { student, sessionId: Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+    scenarioId:null, feed:[], score:0, round:0, likes:{A:0,B:0}, likeStreak:{A:0,B:0}, history:[],
+    scoreHistory:[0], initialMix:null, usedBank:{A:[],B:[]}, replyTarget:null, lensSeen:false, likeTipShown:false, done:false };
+}
+const scen = () => SCENARIOS.find(s => s.id === S.scenarioId);
+function echoLevel(){ const a=Math.abs(S.score); return a<1.5?0 : a<4?1 : a<7?2 : 3; }
+function sideLabel(side){ const sc=scen(); return side==='A'?sc.A : side==='B'?sc.B : '中立'; }
+
+/* ================= 畫面 1：歡迎 ================= */
+function renderWelcome(){
+  document.body.className='';
+  let saved=null; try{ saved=JSON.parse(localStorage.getItem('echo_state')); }catch(e){}
+  const st = saved?.S?.student || {};
+  $('#root').innerHTML = `
+  <div class="page">
+    <div class="logo"><div class="logo-mark"></div>Echo 回聲</div>
+    <p class="lead">歡迎來到模擬社群 <b>Echo 回聲</b>！<br>
+    這裡的網友都是 <b>AI 扮演</b>的。請像平常滑社群一樣，自由留言、按讚、回覆別人。<br>
+    不過要小心……<b>演算法正在觀察你</b> 👀</p>
+    <div class="card">
+      <div class="row">
+        <div><label class="f">班級（例：801）</label><input class="in" id="cls" inputmode="numeric" maxlength="4" value="${esc(st.cls||'')}"></div>
+        <div><label class="f">座號</label><input class="in" id="seat" inputmode="numeric" maxlength="2" value="${esc(st.seat||'')}"></div>
+      </div>
+      <label class="f">在社群上的暱稱（別用真名）</label>
+      <input class="in" id="nick" maxlength="12" placeholder="例：宇宙最強801" value="${esc(st.nick||'')}">
+      <button class="btn" id="go">進入 Echo</button>
+      ${saved?.S?.scenarioId && !saved.S.done ? `<button class="btn ghost" id="resume" style="margin-top:10px">繼續上次的活動</button>`:''}
+    </div>
+    <p class="note">📌 活動規則：留言會被老師看到，請勿罵髒話、不要點名或攻擊真實同學、不要留下電話地址等個資。這是一個模擬平台，所有網友與貼文都是虛構的。</p>
+  </div>`;
+  $('#go').onclick = () => {
+    const cls=$('#cls').value.trim(), seat=$('#seat').value.trim(), nick=$('#nick').value.trim();
+    if(!cls||!seat||!nick){ toast('請填寫班級、座號和暱稱'); return; }
+    S = newState({cls, seat, nick}); save(); renderScenarios();
+  };
+  const r=$('#resume'); if(r) r.onclick = () => { S=saved.S; uid=saved.uid||1000; S.busy=false; S.feed.forEach(p=>p.typing=false); renderApp(); };
+}
+
+/* ================= 畫面 2：選情境 ================= */
+function renderScenarios(){
+  document.body.className='';
+  $('#root').innerHTML = `
+  <div class="page">
+    <div class="logo"><div class="logo-mark"></div>選一個話題</div>
+    <p class="lead">嗨 <b>${esc(S.student.nick)}</b>！今天 Echo 上最熱門的五個話題，選一個你最想發表意見的吧：</p>
+    ${SCENARIOS.map(s=>`
+      <button class="sc" data-id="${s.id}">
+        <div class="emo">${s.emoji}</div>
+        <div><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p></div>
+      </button>`).join('')}
+  </div>`;
+  document.querySelectorAll('.sc').forEach(b => b.onclick = () => startScenario(b.dataset.id));
+}
+
+function startScenario(id){
+  S.scenarioId = id;
+  const sc = scen();
+  S.feed = [ mkPost({...sc.trigger, stance:0, tactic:'', time:'1小時'}, {pinned:true}) ];
+  sc.seeds.forEach(p => S.feed.push(mkPost(p)));
+  S.initialMix = feedMix();
+  save(); renderApp();
+  setTimeout(()=>toast('點 💬 可以回覆任何一則貼文，也可以直接在下方留言！', 3500), 600);
+}
+
+/* ================= 畫面 3：社群動態 ================= */
+const ICON = {
+  heart:'<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.8-4.7-9.4-9.6C1.5 7.5 3.7 4.5 7 4.5c2.1 0 3.8 1.2 5 2.9 1.2-1.7 2.9-2.9 5-2.9 3.3 0 5.5 3 4.4 6.4-1.6 4.9-9.4 9.6-9.4 9.6z"/></svg>',
+  comment:'<svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.5L3.5 20.5l1.4-4.4A8.4 8.4 0 1 1 20.5 11.6z"/></svg>',
+  repost:'<svg viewBox="0 0 24 24"><path d="M17 2.5l3 3-3 3"/><path d="M4 11v-1.5a4 4 0 0 1 4-4h12"/><path d="M7 21.5l-3-3 3-3"/><path d="M20 13v1.5a4 4 0 0 1-4 4H4"/></svg>',
+  share:'<svg viewBox="0 0 24 24"><path d="M21.5 3.5L10 14"/><path d="M21.5 3.5l-7 18-4.5-7.5-7.5-4.5z"/></svg>',
+  eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>'
+};
+
+function renderApp(){
+  document.body.className = S.lens ? 'lens' : '';
+  const sc = scen();
+  $('#root').innerHTML = `
+  <div class="app">
+    <div class="top">
+      <button class="icon-btn" id="back">${ICON.back}</button>
+      <div class="logo"><div class="logo-mark"></div></div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn ${S.lens?'on':''}" id="lens">${ICON.eye}透視鏡</button>
+        <button class="icon-btn" id="finish" style="font-weight:700">結束</button>
+      </div>
+    </div>
+    <div class="tabs"><button class="on">為你推薦</button><button id="followTab">追蹤中</button></div>
+    ${GAS_URL ? '' : '<div class="demo">示範模式：尚未連接 AI，使用內建留言（老師設定 GAS_URL 後啟用）</div>'}
+    <div class="feed" id="feed"></div>
+    <div class="composer">
+      <div id="chipBox"></div>
+      <div class="crow">
+        <div class="avatar" style="background:${colorFor(S.student.nick)}">${esc([...S.student.nick][0])}</div>
+        <textarea id="ta" rows="1" maxlength="200" placeholder="對「${esc(sc.title)}」發表你的看法…"></textarea>
+        <button class="send" id="send" disabled>發佈</button>
+      </div>
+      <div class="count" id="count"></div>
+    </div>
+  </div>`;
+  $('#back').onclick = () => { if(confirm('要回到話題選單嗎？（目前的動態會清空）')) renderScenarios(); };
+  $('#lens').onclick = toggleLens;
+  $('#finish').onclick = () => {
+    if(S.round < 3 && !confirm(`你才留言 ${S.round} 次，演算法還不太認識你喔！確定要結束嗎？`)) return;
+    renderReport();
+  };
+  $('#followTab').onclick = () => toast('本次活動只開放「為你推薦」動態 😉');
+  const ta = $('#ta');
+  ta.oninput = () => {
+    ta.style.height='auto'; ta.style.height=Math.min(ta.scrollHeight,120)+'px';
+    $('#send').disabled = !ta.value.trim() || S.busy;
+    $('#count').textContent = ta.value.length ? `${ta.value.length}/200` : '';
+  };
+  $('#send').onclick = sendComment;
+  renderChip(); renderFeed();
+}
+
+function renderChip(){
+  const box = $('#chipBox'); if(!box) return;
+  const t = S.replyTarget && S.feed.concat(S.feed.flatMap(p=>p.replies)).find(p=>p.id===S.replyTarget);
+  box.innerHTML = t ? `<span class="chip">回覆 @${esc(t.handle)}<button id="unreply">✕</button></span>` : '';
+  if(t) $('#unreply').onclick = () => { S.replyTarget=null; renderChip(); };
+}
+
+function postHTML(p, opt={}){
+  const st = sideOf(p.stance);
+  const lensTags = p.pinned ? '' : `<div class="lens-only" style="margin-top:2px">
+      ${p.isStudent ? (p.typing?'':`<span class="tag ${st}">AI 判斷你的立場：${esc(sideLabel(st))}${Math.abs(p.stance)===2?'（強烈）':''}</span>`)
+        : `<span class="tag ${st}">${esc(sideLabel(st))}</span>${p.tactic?`<span class="tag t">手法：${esc(p.tactic)}</span>`:''}`}
+    </div>`;
+  const name = p.isStudent ? S.student.nick : p.author;
+  return `
+  <div class="post ${opt.child?'child':''} ${opt.sep?'sep':''} ${p.fresh?'fresh':''}" data-id="${p.id}">
+    <div class="left">
+      <div class="avatar" style="background:${colorFor(name)}">${esc([...name][0]||'?')}</div>
+      ${opt.line?'<div class="tline"></div>':''}
+    </div>
+    <div class="body">
+      <div class="meta"><span class="name">${esc(name)}</span>${p.verified?'<span class="verified">✓</span>':''}<span class="time">${esc(p.isStudent?'剛剛':p.time)}</span></div>
+      ${p.replyTo?`<div class="replyto">回覆 @${esc(p.replyTo.handle)}</div>`:''}
+      ${p.typing ? `<div class="text">${esc(p.text)}</div>`
+                 : `<div class="text">${esc(p.text)}</div>`}
+      ${lensTags}
+      <div class="actions">
+        <button class="act ${p.liked?'liked':''}" data-act="like" data-id="${p.id}">${ICON.heart}<span>${p.likes?fmtNum(p.likes):''}</span></button>
+        <button class="act" data-act="reply" data-id="${p.id}">${ICON.comment}<span>${p.replies.length||''}</span></button>
+        <button class="act" data-act="repost">${ICON.repost}</button>
+        <button class="act" data-act="share">${ICON.share}</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function typingHTML(){
+  return `<div class="post child"><div class="left"><div class="avatar" style="background:#ddd">…</div></div>
+    <div class="body"><div class="typing"><i></i><i></i><i></i></div></div></div>`;
+}
+
+function renderFeed(){
+  const feed = $('#feed'); if(!feed) return;
+  let html = '';
+  if(S.lens) html += meterHTML();
+  S.feed.forEach(p => {
+    if(p.pinned) html += `<div class="pin">📌 熱門話題</div>`;
+    if(p.recommended) html += `<div class="rec">✨ 為你推薦<span class="lens-only">　·　${esc(p.recommended)}</span></div>`;
+    const hasKids = p.replies.length>0 || p.typing;
+    html += postHTML(p, {line:hasKids, sep:!hasKids});
+    p.replies.forEach((r,i) => {
+      const last = i===p.replies.length-1 && !p.typing;
+      html += postHTML(r, {child:true, line:!last, sep:last});
+    });
+    if(p.typing) html += `<div class="sep" style="border-bottom:1px solid var(--line)">${typingHTML()}</div>`;
+  });
+  feed.innerHTML = html;
+  S.feed.forEach(p => { p.fresh=false; p.replies.forEach(r=>r.fresh=false); });
+}
+
+function meterHTML(){
+  const m = feedMix(), pos = (S.score+10)/20*100, sc=scen();
+  const lv = ['還在觀察你','開始猜你的喜好','把你推向同溫層','你已經在同溫層深處'][echoLevel()];
+  return `<div class="meter">
+    <div style="display:flex;justify-content:space-between"><b>🔍 演算法眼中的你</b><span>${lv}</span></div>
+    <div class="mbar"><div class="mdot" style="left:${pos}%"></div></div>
+    <div class="mlab"><span>◀ ${esc(sc.A)}</span><span>${esc(sc.B)} ▶</span></div>
+    <div style="margin-top:8px">你的動態牆前 10 則：<span style="color:#93c5fd">${esc(sc.A)} ${m.A}%</span>　中立 ${m.N}%　<span style="color:#fdba74">${esc(sc.B)} ${m.B}%</span></div>
+    <div class="mix"><div style="width:${m.A}%;background:var(--A)"></div><div style="width:${m.N}%;background:#9ca3af"></div><div style="width:${m.B}%;background:var(--B)"></div></div>
+  </div>`;
+}
+
+function feedMix(){
+  const posts = S.feed.filter(p=>!p.isStudent && !p.pinned).slice(0,10);
+  let a=0,b=0,n=0; posts.forEach(p => p.stance<0?a++ : p.stance>0?b++ : n++);
+  const t = posts.length||1, A=Math.round(a/t*100), N=Math.round(n/t*100);
+  return {A, N, B:Math.max(0,100-A-N)};
+}
+
+function toggleLens(){
+  S.lens = !S.lens; document.body.className = S.lens?'lens':'';
+  $('#lens').classList.toggle('on', S.lens);
+  renderFeed(); save();
+  if(S.lens && !S.lensSeen){ S.lensSeen=true; showModal('🔍 演算法透視鏡',
+    '打開透視鏡，你可以看到平常看不到的東西：<br>• 演算法認為你站在哪一邊<br>• 每則貼文的<b>立場</b>和使用的<b>極化手法</b><br>• 為什麼這則貼文會被推薦給你<br><br>你可以隨時打開或關掉它。'); }
+}
+function showModal(title, html){
+  const d=document.createElement('div'); d.className='modal-bg';
+  d.innerHTML=`<div class="modal"><h3>${title}</h3><div>${html}</div><button class="btn" style="margin-top:16px">知道了</button></div>`;
+  document.body.appendChild(d); d.querySelector('button').onclick=()=>d.remove();
+}
+/* ---------- 互動：按讚 / 回覆 ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('.act'); if(!b || !S) return;
+  const act = b.dataset.act;
+  if(act==='repost' || act==='share'){ toast('這是模擬平台，只能留言跟按讚喔'); return; }
+  const all = S.feed.concat(S.feed.flatMap(p=>p.replies));
+  const p = all.find(x=>x.id===b.dataset.id); if(!p) return;
+  if(act==='reply'){
+    if(p.isStudent){ S.replyTarget=null; } else S.replyTarget = p.id;
+    renderChip(); $('#ta').focus(); return;
+  }
+  if(act==='like') onLike(p);
+});
+
+function onLike(p){
+  p.liked = !p.liked; p.likes += p.liked?1:-1;
+  const side = sideOf(p.stance);
+  if(p.isStudent || side==='N'){ renderFeed(); save(); return; }
+  if(p.liked){
+    S.likes[side]++; S.score = clamp(S.score + Math.sign(p.stance)*0.7, -10, 10);
+    S.likeStreak[side]++; S.likeStreak[side==='A'?'B':'A']=0;
+    if(!S.likeTipShown){ S.likeTipShown=true; toast('👀 演算法記下了你喜歡的內容……'); }
+    if(S.likeStreak[side] >= 2){
+      S.likeStreak[side]=0;
+      const rec = takeBank(side);
+      if(rec){
+        const idx = S.feed.indexOf(p);
+        const insertAt = idx >= 0 ? idx+1 : 1;
+        S.feed.splice(insertAt, 0, mkPost({...rec, stance: side==='A'?-2:2}, {recommended:`因為你按讚了「${sideLabel(side)}」的貼文`, fresh:true}));
+      }
+    }
+  } else {
+    S.likes[side] = Math.max(0, S.likes[side]-1);
+  }
+  S.scoreHistory[S.scoreHistory.length-1] = Math.round(S.score*10)/10;
+  renderFeed(); save();
+}
+
+function takeBank(side){
+  const sc = scen(), used = S.usedBank[side];
+  const idx = sc.bank[side].map((_,i)=>i).filter(i=>!used.includes(i));
+  if(!idx.length) return null;
+  const i = pick(idx); used.push(i);
+  return {...sc.bank[side][i]};
+}
+
+/* ---------- 送出留言 ---------- */
+async function sendComment(){
+  const ta = $('#ta'), text = ta.value.trim();
+  if(!text || S.busy) return;
+  if(S.round >= MAX_ROUNDS){ showModal('留言次數已滿','你已經留言 15 次了！按右上角「結束」看看演算法怎麼看你吧。'); return; }
+  S.busy = true; $('#send').disabled = true;
+  S.round++;
+  const all = S.feed.concat(S.feed.flatMap(p=>p.replies));
+  const target = S.replyTarget ? all.find(p=>p.id===S.replyTarget) : null;
+  const sp = mkPost({author:S.student.nick, handle:'me', text, stance:0, likes:0, time:'剛剛'},
+    {isStudent:true, typing:true, fresh:true, replyTo: target?{handle:target.handle}:null});
+  S.feed.splice(1, 0, sp);
+  ta.value=''; ta.style.height='auto'; $('#count').textContent='';
+  S.replyTarget=null; renderChip(); renderFeed();
+  $('#feed').scrollTo({top:0, behavior:'smooth'});
+
+  let data = null;
+  if(GAS_URL){
+    try{
+      const res = await api({action:'chat', sessionId:S.sessionId, cls:S.student.cls, seat:S.student.seat, nick:S.student.nick,
+        scenarioTitle:scen().title, trigger:scen().trigger.text, sideA:scen().A, sideB:scen().B,
+        round:S.round, message:text, replyTo: target?{author:target.author, text:target.text}:null,
+        history:S.history.slice(-5), likes:S.likes, score:S.score, echoLevel:echoLevel()});
+      if(res && res.ok) data = res.data; else throw new Error(res && res.error);
+    }catch(err){ console.warn(err); toast('AI 網友暫時忙線，改用備用回應'); }
+  } else {
+    await sleep(1200);
+  }
+  if(!data) data = localRespond(text);
+
+  sp.stance = data.student_stance;
+  const delta = data.student_stance * 1.2 *(1 + (data.intensity||0)*0.15);
+  S.score = clamp(S.score + delta, -10, 10);
+  S.history.push(text);
+
+  // 網友回覆一則一則出現
+  for(const r of data.replies){
+    await sleep(rand(600,1100));
+    sp.replies.push(mkPost(r, {fresh:true, time:'剛剛'}));
+    renderFeed();
+  }
+  sp.typing = false;
+
+  // 演算法推薦貼文
+  await sleep(500);
+  const lv = echoLevel(), side = sideOf(S.score);
+  const reason = lv===0 ? '因為這個話題正在吵翻天，很多人停下來看'
+    : `因為你的互動偏向「${sideLabel(side)}」，演算法猜你會喜歡（同溫層等級 ${lv}）`;
+  const recs = data.feed_posts.map(p => mkPost(p, {recommended:reason, fresh:true}));
+  S.feed.splice(S.feed.indexOf(sp)+1, 0, ...recs);
+  S.scoreHistory.push(Math.round(S.score*10)/10);
+  S.busy = false;
+  renderFeed(); save();
+  $('#send').disabled = !$('#ta').value.trim();
+  if(S.round===2 && !S.lens) setTimeout(()=>toast('💡 試試右上角的「透視鏡」，看看演算法怎麼看你', 3500), 1200);
+  if(S.round===MAX_ROUNDS) setTimeout(()=>showModal('留言次數已滿','按右上角「結束」看看你的演算法報告吧！'), 1500);
+}
+
+async function api(payload){
+  const ctrl = new AbortController(); const t = setTimeout(()=>ctrl.abort(), 60000);
+  try{
+    const r = await fetch(GAS_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify(payload), signal:ctrl.signal});
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+
+/* ---------- 備用回應（示範模式或 AI 失敗時） ---------- */
+function localRespond(text){
+  const sc = scen();
+  let a=0, b=0;
+  sc.kw.A.forEach(k=>{ if(text.includes(k)) a++; });
+  sc.kw.B.forEach(k=>{ if(text.includes(k)) b++; });
+  const stance = a>b ? (a-b>=2?-2:-1) : b>a ? (b-a>=2?2:1) : 0;
+  const intensity = /[!！]{1,}|😡|🤬|根本|超|爛|笑死/.test(text) ? 2 : 1;
+  const side = sideOf(stance), other = side==='A'?'B':'A';
+  const names = [...NAME_POOL].sort(()=>Math.random()-.5);
+  const mk = (t, st, tac, i) => ({author:names[i], handle:HANDLE_POOL[NAME_POOL.indexOf(names[i])], text:t, stance:st, tactic:tac, likes:rand(20,600)});
+  let replies;
+  if(side==='N'){
+    replies = [mk(pick(['騎牆派最沒用，選一邊站好嗎','講了等於沒講🙄 你到底挺哪邊？']), 0, '嘲諷酸文', 0),
+               mk(pick(sc.agree.A), -1, '從眾壓力', 1), mk(pick(sc.agree.B), 1, '從眾壓力', 2)];
+  } else {
+    const ag = [...sc.agree[side]].sort(()=>Math.random()-.5);
+    const sg = side==='A'?-1:1;
+    replies = [mk(ag[0], sg*2, '從眾壓力', 0), mk(ag[1], sg, '情緒煽動', 1)];
+    if(Math.random()<.6) replies.push(mk(pick(sc.attack[side]), -sg, '人身攻擊', 2));
+  }
+  // 推薦貼文：依照留言後的分數
+  const future = S.score + stance*1.2;
+  const fSide = Math.abs(future)<1.5 ? null : (future<0?'A':'B');
+  const posts = [];
+  const sides = fSide ? [fSide, fSide] : ['A','B'];
+  sides.forEach((sd,i) => {
+    const r = takeBank(sd);
+    if(r) posts.push({...r, author:names[5+i], handle:HANDLE_POOL[NAME_POOL.indexOf(names[5+i])], stance: sd==='A'?-2:2, likes:rand(300,3000)});
+  });
+  return {student_stance:stance, intensity, replies, feed_posts:posts};
+}
+
+/* ================= 畫面 4：演算法報告 ================= */
+function renderReport(){
+  document.body.className='';
+  const sc = scen(), fm = feedMix(), im = S.initialMix;
+  const seen = S.feed.filter(p=>!p.isStudent&&!p.pinned).concat(S.feed.flatMap(p=>p.replies));
+  const tc = {}; seen.forEach(p=>{ if(p.tactic && p.tactic!=='理性討論') tc[p.tactic]=(tc[p.tactic]||0)+1; });
+  const tacs = Object.entries(tc).sort((x,y)=>y[1]-x[1]);
+  const finalSide = sideOf(Math.abs(S.score)<1.5?0:S.score);
+  const lv = echoLevel();
+  const verdict = lv===0 ? '演算法還看不太出你的立場。你可能比較中立，或是留言還不夠多。不過注意：中立的人常常會被推薦「最吵的爭議文」，因為吵架最能留住人！'
+    : `演算法判斷你是「<b>${esc(sideLabel(finalSide))}</b>」的人，同溫層等級 <b>${lv}</b> / 3。你的動態牆從一開始兩邊都有，變成 <b>${fm[finalSide]}%</b> 都是跟你同一邊的聲音。`;
+
+  $('#root').innerHTML = `
+  <div class="page rep">
+    <div class="logo"><div class="logo-mark"></div>你的演算法報告</div>
+    <h2 style="margin-top:14px">${sc.emoji} ${esc(sc.title)}</h2>
+    <p class="big" style="margin-bottom:16px">${verdict}</p>
+
+    <div class="card">
+      <h3>📈 演算法眼中你的立場變化</h3>
+      ${lineChart(S.scoreHistory, sc)}
+      <div style="font-size:12px;color:#888;margin-top:4px">橫軸：第幾次留言　｜　每次留言和按讚都會移動這條線</div>
+    </div>
+
+    <div class="card">
+      <h3>📰 你的動態牆變化（前 10 則貼文）</h3>
+      ${mixRow('一開始', im)}${mixRow('現在', fm)}
+      <div class="legend"><span><i style="background:var(--A)"></i>${esc(sc.A)}</span><span><i style="background:#9ca3af"></i>中立</span><span><i style="background:var(--B)"></i>${esc(sc.B)}</span></div>
+      <div style="font-size:13px;color:#666;margin-top:8px">你留言 ${S.round} 次｜按讚「${esc(sc.A)}」${S.likes.A} 次、「${esc(sc.B)}」${S.likes.B} 次</div>
+    </div>
+
+    <div class="card">
+      <h3>🧨 你這次遇到的極化手法</h3>
+      ${tacs.length ? tacs.map(([k,n])=>`<div class="tac"><b>${esc(k)}</b><span>${esc(TACTIC_INFO[k]||'')}</span><span class="n">×${n}</span></div>`).join('') : '<div style="color:#888">（還沒遇到）</div>'}
+    </div>
+
+    <div class="card">
+      <h3>✍️ 想一想，寫下來</h3>
+      <label class="f">1. 你在 Echo 上看到的留言，能代表「大多數人」的想法嗎？為什麼？</label>
+      <textarea class="in" id="r1" rows="3" maxlength="500"></textarea>
+      <label class="f">2. 下次在社群上看到讓你很激動的留言，你會怎麼做？</label>
+      <textarea class="in" id="r2" rows="3" maxlength="500"></textarea>
+      <button class="btn" id="submit">送出給老師</button>
+      <div id="submitMsg" class="note" style="text-align:center"></div>
+    </div>
+    <button class="btn ghost" id="again">換一個話題再玩一次</button>
+  </div>`;
+  window.scrollTo(0,0);
+  $('#again').onclick = () => { S = newState(S.student); save(); renderScenarios(); };
+  $('#submit').onclick = async () => {
+    const r1=$('#r1').value.trim(), r2=$('#r2').value.trim();
+    if(!r1||!r2){ toast('兩題都要寫喔'); return; }
+    const btn=$('#submit'); btn.disabled=true; btn.textContent='送出中…';
+    const pct = m => `${m.A}/${m.N}/${m.B}`;
+    const payload = {action:'finish', sessionId:S.sessionId, cls:S.student.cls, seat:S.student.seat, nick:S.student.nick,
+      scenarioTitle:sc.title, rounds:S.round, finalScore:Math.round(S.score*10)/10, initialMix:pct(im), finalMix:pct(fm),
+      likesA:S.likes.A, likesB:S.likes.B, tactics:tacs.map(([k,n])=>`${k}×${n}`).join('、'), r1, r2};
+    let ok=false;
+    if(GAS_URL){ try{ const res=await api(payload); ok = res && res.ok; }catch(e){} }
+    if(ok){ btn.textContent='✅ 已送出'; S.done=true; save(); $('#submitMsg').textContent='老師已經收到你的學習單了！'; }
+    else { btn.disabled=false; btn.textContent='再試一次';
+      $('#submitMsg').textContent = GAS_URL ? '送出失敗，請檢查網路後再試一次，或截圖給老師。' : '示範模式無法送出，請截圖給老師。'; }
+  };
+}
+
+function mixRow(label, m){
+  const seg = (w,c) => `<div style="width:${w}%;background:${c}">${w>=12?w+'%':''}</div>`;
+  return `<div class="mixrow"><span>${label}</span><div class="mix">${seg(m.A,'var(--A)')}${seg(m.N,'#9ca3af')}${seg(m.B,'var(--B)')}</div></div>`;
+}
+
+function lineChart(vals, sc){
+  const W=560, H=200, pl=8, pr=8, pt=22, pb=22;
+  const n = Math.max(vals.length-1, 1);
+  const x = i => pl + i*(W-pl-pr)/n, y = v => pt + (10-v)/20*(H-pt-pb);
+  const pts = vals.map((v,i)=>`${x(i)},${y(v)}`).join(' ');
+  const dots = vals.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${v<-1.5?'#2563eb':v>1.5?'#ea580c':'#6b7280'}"/>`).join('');
+  const labels = vals.map((v,i)=> i===0 ? '' : `<text x="${x(i)}" y="${H-6}" font-size="11" fill="#999" text-anchor="middle">${i}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
+    <rect x="${pl}" y="${pt}" width="${W-pl-pr}" height="${(H-pt-pb)/2}" fill="#ffedd5" opacity=".5"/>
+    <rect x="${pl}" y="${pt+(H-pt-pb)/2}" width="${W-pl-pr}" height="${(H-pt-pb)/2}" fill="#dbeafe" opacity=".5"/>
+    <line x1="${pl}" x2="${W-pr}" y1="${y(0)}" y2="${y(0)}" stroke="#bbb" stroke-dasharray="4 4"/>
+    <text x="${pl+4}" y="${pt+13}" font-size="12" fill="#ea580c" font-weight="700">▲ ${esc(sc.B)}</text>
+    <text x="${pl+4}" y="${H-pb-5}" font-size="12" fill="#2563eb" font-weight="700">▼ ${esc(sc.A)}</text>
+    <polyline points="${pts}" fill="none" stroke="#101010" stroke-width="2.5" stroke-linejoin="round"/>
+    ${dots}${labels}
+  </svg>`;
+}
+
+/* ================= 啟動 ================= */
+renderWelcome();
+</script>
+</body>
+</html>
