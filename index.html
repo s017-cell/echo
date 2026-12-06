@@ -4,52 +4,55 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Echo 回聲｜社群演算法體驗</title>
+<title>Nkjh脆斯｜社群演算法體驗</title>
 <style>
-:root{--bg:#fff;--text:#101010;--sub:#999;--line:#ececec;--A:#2563eb;--B:#ea580c;--N:#6b7280;--soft:#f5f5f5}
+:root{--bg:#101010;--text:#f3f5f7;--sub:#8a8a8a;--muted:#b0b0b0;--line:#2b2b2b;--A:#3b82f6;--B:#f97316;--N:#9ca3af;--soft:#1e1e1e;--card:#181818;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:#f3f3f3;color:var(--text);-webkit-text-size-adjust:100%}
-button{font-family:inherit;cursor:pointer}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:#000;color:var(--text);-webkit-text-size-adjust:100%}
+button{font-family:inherit;cursor:pointer;color:inherit}
 #root{max-width:640px;margin:0 auto;background:var(--bg);min-height:100dvh;box-shadow:0 0 0 1px var(--line)}
 .page{padding:28px 22px 40px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:26px;letter-spacing:.5px}
-.logo-mark{width:40px;height:40px;border-radius:50%;background:#101010;display:grid;place-items:center;position:relative}
-.logo-mark::before,.logo-mark::after{content:"";position:absolute;border:2.5px solid #fff;border-radius:50%}
+.logo-mark{width:40px;height:40px;border-radius:50%;background:#f3f5f7;display:grid;place-items:center;position:relative}
+.logo-mark::before,.logo-mark::after{content:"";position:absolute;border:2.5px solid #101010;border-radius:50%}
 .logo-mark::before{width:20px;height:20px}
-.logo-mark::after{width:8px;height:8px;background:#fff}
-.lead{color:#555;line-height:1.7;margin:18px 0 22px;font-size:16px}
-.card{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;background:#fff}
-label.f{display:block;font-size:14px;color:#555;margin:14px 0 6px}
-input.in,textarea.in{width:100%;font-size:17px;padding:12px 14px;border:1px solid #ddd;border-radius:12px;font-family:inherit;background:#fafafa;outline:none}
-input.in:focus,textarea.in:focus{border-color:#101010;background:#fff}
+.logo-mark::after{width:8px;height:8px;background:#101010}
+.lead{color:var(--muted);line-height:1.7;margin:18px 0 22px;font-size:16px}
+.lead b{color:var(--text)}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;background:var(--card)}
+label.f{display:block;font-size:14px;color:var(--muted);margin:14px 0 6px;line-height:1.6}
+input.in,textarea.in{width:100%;font-size:17px;padding:12px 14px;border:1px solid #333;border-radius:12px;font-family:inherit;background:#1e1e1e;color:var(--text);outline:none}
+input.in:focus,textarea.in:focus{border-color:#888;background:#222}
+::placeholder{color:#666}
 .row{display:flex;gap:10px}.row>div{flex:1}
-.btn{display:block;width:100%;padding:14px;border:none;border-radius:14px;background:#101010;color:#fff;font-size:17px;font-weight:700;margin-top:20px}
+.btn{display:block;width:100%;padding:14px;border:none;border-radius:14px;background:#f3f5f7;color:#101010;font-size:17px;font-weight:700;margin-top:20px}
 .btn:disabled{opacity:.35}
-.btn.ghost{background:#fff;color:#101010;border:1px solid #ccc}
-.note{font-size:13px;color:#888;line-height:1.6;margin-top:16px}
-.sc{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;background:#fff;transition:transform .1s}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid #444}
+.note{font-size:13px;color:var(--sub);line-height:1.6;margin-top:16px}
+.sc{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;background:var(--card);color:var(--text);transition:transform .1s}
 .sc:active{transform:scale(.98);background:var(--soft)}
-.sc .emo{font-size:34px;width:52px;height:52px;display:grid;place-items:center;background:var(--soft);border-radius:14px;flex:none}
+.sc .emo{font-size:34px;width:52px;height:52px;display:grid;place-items:center;background:#262626;border-radius:14px;flex:none}
 .sc h3{font-size:17px;margin-bottom:4px}
-.sc p{font-size:14px;color:#666;line-height:1.5}
+.sc p{font-size:14px;color:var(--muted);line-height:1.5}
 .sc .sides{font-size:12px;margin-top:6px}
 .sc .sides span{display:inline-block;padding:2px 8px;border-radius:999px;margin-right:6px}
 
 /* ===== App ===== */
 .app{display:flex;flex-direction:column;height:100dvh}
-.top{flex:none;display:flex;align-items:center;justify-content:space-between;padding:10px 12px 6px;background:rgba(255,255,255,.96);position:relative;z-index:5}
+.top{flex:none;display:flex;align-items:center;justify-content:space-between;padding:10px 12px 6px;background:rgba(16,16,16,.96);position:relative;z-index:5}
 .top .logo{font-size:0;gap:0}
 .top .logo-mark{width:32px;height:32px}
 .top .logo-mark::before{width:16px;height:16px}.top .logo-mark::after{width:6px;height:6px}
-.icon-btn{background:none;border:none;padding:8px;border-radius:10px;display:flex;align-items:center;gap:4px;font-size:13px;color:#333}
+.icon-btn{background:none;border:none;padding:8px;border-radius:10px;display:flex;align-items:center;gap:4px;font-size:13px;color:#ddd}
 .icon-btn svg{width:24px;height:24px}
-.icon-btn.on{background:#101010;color:#fff}
+.icon-btn.on{background:#f3f5f7;color:#101010}
 .tabs{flex:none;display:flex;border-bottom:1px solid var(--line)}
-.tabs button{flex:1;background:none;border:none;padding:10px 0 11px;font-size:15px;font-weight:600;color:#999;border-bottom:1.5px solid transparent}
-.tabs button.on{color:#101010;border-bottom-color:#101010}
+.tabs button{flex:1;background:none;border:none;padding:10px 0 11px;font-size:15px;font-weight:600;color:#777;border-bottom:1.5px solid transparent}
+.tabs button.on{color:var(--text);border-bottom-color:var(--text)}
 .feed{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-.demo{background:#fff7ed;color:#9a3412;font-size:12px;text-align:center;padding:5px}
+.demo{background:#3a2208;color:#fdba74;font-size:12px;text-align:center;padding:5px}
+.live{background:#0f2a1a;color:#86efac;font-size:12px;text-align:center;padding:5px}
 
 .post{display:flex;gap:12px;padding:14px 16px 6px;position:relative}
 .post.sep{border-bottom:1px solid var(--line)}
@@ -57,73 +60,75 @@ input.in:focus,textarea.in:focus{border-color:#101010;background:#fff}
 .left{display:flex;flex-direction:column;align-items:center;flex:none;width:38px}
 .avatar{width:36px;height:36px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
 .post.child .avatar{width:30px;height:30px;font-size:13px}
-.tline{width:2px;background:#e2e2e2;flex:1;margin:6px 0 -6px;border-radius:2px;min-height:12px}
+.tline{width:2px;background:#333;flex:1;margin:6px 0 -6px;border-radius:2px;min-height:12px}
 .body{flex:1;min-width:0;padding-bottom:6px}
 .meta{display:flex;gap:6px;align-items:baseline;font-size:15px;flex-wrap:wrap}
 .name{font-weight:650}
 .verified{display:inline-block;width:14px;height:14px;border-radius:50%;background:#0095f6;color:#fff;font-size:9px;text-align:center;line-height:14px;transform:translateY(-1px)}
+.classmate{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;background:#14532d;color:#86efac;font-weight:700;transform:translateY(-1px)}
 .time{color:var(--sub);font-size:14px}
 .replyto{font-size:13px;color:var(--sub);margin-top:1px}
 .text{font-size:15.5px;line-height:1.5;margin:3px 0 6px;white-space:pre-wrap;word-break:break-word}
 .actions{display:flex;gap:16px;margin-left:-6px}
-.act{display:flex;align-items:center;gap:3px;background:none;border:none;font-size:13px;color:#444;padding:6px;border-radius:20px}
-.act:active{background:var(--soft)}
+.act{display:flex;align-items:center;gap:3px;background:none;border:none;font-size:13px;color:#bbb;padding:6px;border-radius:20px}
+.act:active{background:#262626}
 .act svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
 .act.liked{color:#ff3040}.act.liked svg{fill:#ff3040;stroke:#ff3040}
 .act.liked svg{animation:pop .3s}
 @keyframes pop{50%{transform:scale(1.35)}}
-.rec{font-size:12px;color:#999;padding:12px 16px 0 66px;display:flex;align-items:center;gap:4px}
-.pin{font-size:12px;color:#999;padding:12px 16px 0 66px}
+.rec{font-size:12px;color:#777;padding:12px 16px 0 66px;display:flex;align-items:center;gap:4px}
+.pin{font-size:12px;color:#777;padding:12px 16px 0 66px}
 .fresh{animation:slideIn .45s ease}
-@keyframes slideIn{from{opacity:0;transform:translateY(-8px);background:#fffbe6}to{opacity:1;transform:none;background:transparent}}
+@keyframes slideIn{from{opacity:0;transform:translateY(-8px);background:#2a2410}to{opacity:1;transform:none;background:transparent}}
 .typing{display:inline-flex;gap:4px;padding:8px 0}
-.typing i{width:7px;height:7px;border-radius:50%;background:#bbb;animation:blink 1.2s infinite}
+.typing i{width:7px;height:7px;border-radius:50%;background:#666;animation:blink 1.2s infinite}
 .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
 @keyframes blink{0%,60%,100%{opacity:.3}30%{opacity:1}}
 
 .tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;margin:0 4px 4px 0;font-weight:600}
-.tag.A{background:#dbeafe;color:var(--A)}.tag.B{background:#ffedd5;color:var(--B)}.tag.N{background:#eee;color:#555}
-.tag.t{background:#fef3c7;color:#92400e}.tag.r{background:#ede9fe;color:#6d28d9}
+.tag.A{background:#172554;color:#93c5fd}.tag.B{background:#431407;color:#fdba74}.tag.N{background:#2a2a2a;color:#bbb}
+.tag.t{background:#422006;color:#fcd34d}.tag.r{background:#2e1065;color:#c4b5fd}
 body:not(.lens) .lens-only{display:none!important}
-.meter{position:sticky;top:0;z-index:3;background:#111;color:#fff;padding:10px 16px 12px;font-size:13px}
+.meter{position:sticky;top:0;z-index:3;background:#1c1c1c;color:#fff;padding:10px 16px 12px;font-size:13px;border-bottom:1px solid var(--line)}
 .meter b{font-size:14px}
-.mbar{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--A),#ddd 50%,var(--B));position:relative;margin:8px 0 4px}
-.mdot{position:absolute;top:-4px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #111;box-shadow:0 0 0 2px #fff;transform:translateX(-50%);transition:left .6s}
+.mbar{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--A),#555 50%,var(--B));position:relative;margin:8px 0 4px}
+.mdot{position:absolute;top:-4px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #101010;box-shadow:0 0 0 2px #fff;transform:translateX(-50%);transition:left .6s}
 .mlab{display:flex;justify-content:space-between;font-size:11px;opacity:.8}
-.mix{display:flex;height:10px;border-radius:6px;overflow:hidden;margin-top:6px;background:#444}
+.mix{display:flex;height:10px;border-radius:6px;overflow:hidden;margin-top:6px;background:#333}
 .mix div{transition:width .6s}
 
-.composer{flex:none;border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:var(--soft);padding:4px 10px;border-radius:999px;margin-bottom:6px;color:#444}
-.chip button{border:none;background:none;font-size:15px;color:#888;padding:0 2px}
+.composer{flex:none;border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--bg)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:#262626;padding:4px 10px;border-radius:999px;margin-bottom:6px;color:#ddd}
+.chip button{border:none;background:none;font-size:15px;color:#999;padding:0 2px}
 .crow{display:flex;gap:8px;align-items:flex-end}
 .crow .avatar{width:32px;height:32px;font-size:13px;margin-bottom:4px}
-.crow textarea{flex:1;resize:none;font-size:16px;line-height:1.4;padding:9px 12px;border:1px solid #ddd;border-radius:20px;max-height:120px;font-family:inherit;outline:none;background:#fafafa}
-.crow textarea:focus{border-color:#999;background:#fff}
-.send{border:none;background:#101010;color:#fff;font-weight:700;border-radius:20px;padding:9px 16px;font-size:15px;margin-bottom:1px}
+.crow textarea{flex:1;resize:none;font-size:16px;line-height:1.4;padding:9px 12px;border:1px solid #333;border-radius:20px;max-height:120px;font-family:inherit;outline:none;background:#1e1e1e;color:var(--text)}
+.crow textarea:focus{border-color:#777;background:#222}
+.send{border:none;background:#f3f5f7;color:#101010;font-weight:700;border-radius:20px;padding:9px 16px;font-size:15px;margin-bottom:1px}
 .send:disabled{opacity:.3}
-.count{font-size:11px;color:#aaa;text-align:right;margin-top:2px;height:13px}
+.count{font-size:11px;color:#777;text-align:right;margin-top:2px;height:13px}
 
-.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);background:#101010;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.3s;z-index:50;max-width:88%;text-align:center;pointer-events:none;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);background:#f3f5f7;color:#101010;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.3s;z-index:50;max-width:88%;text-align:center;pointer-events:none;line-height:1.5}
 .toast.show{opacity:1;transform:translateX(-50%)}
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:40;padding:20px}
-.modal{background:#fff;border-radius:20px;padding:22px;max-width:420px;width:100%;line-height:1.7}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.7);display:grid;place-items:center;z-index:40;padding:20px}
+.modal{background:#1c1c1c;color:var(--text);border:1px solid #333;border-radius:20px;padding:22px;max-width:420px;width:100%;line-height:1.7}
 .modal h3{margin-bottom:8px}
 
 /* ===== Report ===== */
 .rep h2{font-size:22px;margin:6px 0 4px}
 .rep h3{font-size:16px;margin:0 0 10px}
-.big{font-size:15px;line-height:1.7;color:#333}
-.legend{display:flex;gap:12px;font-size:12px;color:#555;margin-top:6px;flex-wrap:wrap}
+.big{font-size:15px;line-height:1.7;color:#ddd}
+.legend{display:flex;gap:12px;font-size:12px;color:#aaa;margin-top:6px;flex-wrap:wrap}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .mixrow{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px}
-.mixrow span{width:64px;flex:none;color:#555}
+.mixrow span{width:64px;flex:none;color:#aaa}
 .mixrow .mix{flex:1;height:22px;margin:0;border-radius:8px}
 .mixrow .mix div{display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700}
-.tac{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed #eee;font-size:14px;line-height:1.5}
+.tac{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed #333;font-size:14px;line-height:1.5}
 .tac:last-child{border:none}
 .tac b{white-space:nowrap}
-.tac .n{margin-left:auto;color:#999;white-space:nowrap}
+.tac .n{margin-left:auto;color:#888;white-space:nowrap}
+.sel{font-size:12px;color:#86efac;font-weight:700;margin-right:4px}
 </style>
 </head>
 <body>
@@ -314,8 +319,12 @@ const TACTIC_INFO = {
   '稻草人謬誤':'故意扭曲對方的說法，再攻擊這個被扭曲的版本。',
   '理性討論':'有說明理由、願意理解不同觀點的討論。'
 };
-const NAME_POOL = ['嘴砲王','路過的阿伯','追劇少女','吃貨小胖','夜貓子','數學很爛','籃球隊長','奶茶續命','KPOP迷妹','熱血國文課代表','鍵盤俠007','打工仔','睡不飽','小雨點','愛吃滷味'];
-const HANDLE_POOL = ['mouth_king','passing_uncle','drama_girl','foodie_pang','night_owl','math_sucks','bball_captain','milktea_life','kpop_fan','chinese_rep','keyboard_007','part_timer','sleepy_head','rain_drop','luwei_lover'];
+const NAME_POOL = ['嘴砲王','路過的阿伯','追劇少女','吃貨小胖','夜貓子','數學很爛','籃球隊長','奶茶續命','KPOP迷妹','熱血國文課代表','鍵盤俠007','打工仔','睡不飽','小雨點','愛吃滷味',
+  '夏天的冰棒','公車上的人','圖書館常客','不想寫作業','珍奶七分甜','貓奴一號','理化小天才','早餐店阿姨','追星中','爆肝工程師','下雨天','阿嬤的孫子','熬夜冠軍','校隊候補','鹹酥雞愛好者',
+  '沉默的大多數','路人甲','只看不說','鍵盤柯南','吃土少年','熱心網友','週末宅','超商店員','考試好難','柴犬控'];
+const HANDLE_POOL = ['mouth_king','passing_uncle','drama_girl','foodie_pang','night_owl','math_sucks','bball_captain','milktea_life','kpop_fan','chinese_rep','keyboard_007','part_timer','sleepy_head','rain_drop','luwei_lover',
+  'summer_popsicle','bus_rider','library_regular','no_homework','boba_70','cat_slave_1','science_kid','breakfast_auntie','fangirling','overtime_eng','rainy_day','grandma_boy','all_nighter','bench_player','fried_chicken',
+  'silent_major','passerby_a','lurker_only','keyboard_conan','broke_teen','helpful_netizen','weekend_homebody','cvs_clerk','exam_hard','shiba_lover'];
 const COLORS = ['#f43f5e','#8b5cf6','#0ea5e9','#10b981','#f59e0b','#ec4899','#6366f1','#14b8a6','#ef4444','#84cc16','#a855f7','#06b6d4'];
 const MAX_ROUNDS = 15;
 
@@ -344,7 +353,8 @@ let S = null;
 function newState(student){
   return { student, sessionId: Date.now().toString(36)+Math.random().toString(36).slice(2,6),
     scenarioId:null, feed:[], score:0, round:0, likes:{A:0,B:0}, likeStreak:{A:0,B:0}, history:[],
-    scoreHistory:[0], initialMix:null, usedBank:{A:[],B:[]}, replyTarget:null, lensSeen:false, likeTipShown:false, done:false };
+    scoreHistory:[0], initialMix:null, usedBank:{A:[],B:[]}, replyTarget:null, lensSeen:false, likeTipShown:false, done:false,
+    myIds:[], clockOff:0 };
 }
 const scen = () => SCENARIOS.find(s => s.id === S.scenarioId);
 function echoLevel(){ const a=Math.abs(S.score); return a<1.5?0 : a<4?1 : a<7?2 : 3; }
@@ -352,14 +362,15 @@ function sideLabel(side){ const sc=scen(); return side==='A'?sc.A : side==='B'?s
 
 /* ================= 畫面 1：歡迎 ================= */
 function renderWelcome(){
+  stopPolling();
   document.body.className='';
   let saved=null; try{ saved=JSON.parse(localStorage.getItem('echo_state')); }catch(e){}
   const st = saved?.S?.student || {};
   $('#root').innerHTML = `
   <div class="page">
-    <div class="logo"><div class="logo-mark"></div>Echo 回聲</div>
-    <p class="lead">歡迎來到模擬社群 <b>Echo 回聲</b>！<br>
-    這裡的網友都是<b>電腦模擬</b>的。請像平常滑社群一樣，自由留言、按讚、回覆別人。<br>
+    <div class="logo"><div class="logo-mark"></div>Nkjh脆斯</div>
+    <p class="lead">歡迎來到模擬社群 <b>Nkjh脆斯</b>！<br>
+    這裡大部分網友是<b>電腦模擬</b>的；名字旁邊有 <span class="classmate">同學</span> 的，是跟你同一時間在線上的同學。請像平常滑社群一樣，自由留言、按讚、回覆別人。<br>
     不過要小心……<b>演算法正在觀察你</b> 👀</p>
     <div class="card">
       <div class="row">
@@ -368,26 +379,27 @@ function renderWelcome(){
       </div>
       <label class="f">在社群上的暱稱（別用真名）</label>
       <input class="in" id="nick" maxlength="12" placeholder="例：宇宙最強801" value="${esc(st.nick||'')}">
-      <button class="btn" id="go">進入 Echo</button>
+      <button class="btn" id="go">進入 Nkjh脆斯</button>
       ${saved?.S?.scenarioId && !saved.S.done ? `<button class="btn ghost" id="resume" style="margin-top:10px">繼續上次的活動</button>`:''}
     </div>
-    <p class="note">📌 活動規則：不要留下電話地址等個資。這是一個模擬平台，所有網友與貼文都是虛構的。</p>
+    <p class="note">📌 活動規則：只能按讚跟留言，不要留下電話地址等個資。你的暱稱和留言會被同時在線上的同學看到；沒有「同學」標記的網友與貼文都是電腦模擬的。</p>
   </div>`;
   $('#go').onclick = () => {
     const cls=$('#cls').value.trim(), seat=$('#seat').value.trim(), nick=$('#nick').value.trim();
     if(!cls||!seat||!nick){ toast('請填寫班級、座號和暱稱'); return; }
     S = newState({cls, seat, nick}); save(); renderScenarios();
   };
-  const r=$('#resume'); if(r) r.onclick = () => { S=saved.S; uid=saved.uid||1000; S.busy=false; S.feed.forEach(p=>p.typing=false); renderApp(); };
+  const r=$('#resume'); if(r) r.onclick = () => { S=saved.S; uid=saved.uid||1000; S.busy=false; S.myIds=S.myIds||[]; S.feed.forEach(p=>p.typing=false); renderApp(); };
 }
 
 /* ================= 畫面 2：選情境 ================= */
 function renderScenarios(){
+  stopPolling();
   document.body.className='';
   $('#root').innerHTML = `
   <div class="page">
     <div class="logo"><div class="logo-mark"></div>選一個話題</div>
-    <p class="lead">嗨 <b>${esc(S.student.nick)}</b>！今天 Echo 上最熱門的五個話題，選一個你最想發表意見的吧：</p>
+    <p class="lead">嗨 <b>${esc(S.student.nick)}</b>！今天 Nkjh脆斯 上最熱門的五個話題，選一個你最想發表意見的吧：</p>
     ${SCENARIOS.map(s=>`
       <button class="sc" data-id="${s.id}">
         <div class="emo">${s.emoji}</div>
@@ -398,7 +410,7 @@ function renderScenarios(){
 }
 
 function startScenario(id){
-  S.scenarioId = id;
+  S.scenarioId = id; S.peerLoaded = false;
   const sc = scen();
   S.feed = [ mkPost({...sc.trigger, stance:0, tactic:'', time:'1小時'}, {pinned:true}) ];
   sc.seeds.forEach(p => S.feed.push(mkPost(p)));
@@ -431,7 +443,7 @@ function renderApp(){
       </div>
     </div>
     <div class="tabs"><button class="on">為你推薦</button><button id="followTab">追蹤中</button></div>
-    ${GAS_URL ? '' : '<div class="demo">示範模式：留言不會存到試算表（老師設定 GAS_URL 後啟用）</div>'}
+    ${GAS_URL ? '<div class="live" id="liveBar">🟢 同學的留言會即時出現在這裡</div>' : '<div class="demo">示範模式：留言不會存到試算表，也看不到同學的留言（老師設定 GAS_URL 後啟用）</div>'}
     <div class="feed" id="feed"></div>
     <div class="composer">
       <div id="chipBox"></div>
@@ -458,6 +470,7 @@ function renderApp(){
   };
   $('#send').onclick = sendComment;
   renderChip(); renderFeed();
+  startPolling();
 }
 
 function renderChip(){
@@ -471,9 +484,11 @@ function postHTML(p, opt={}){
   const st = sideOf(p.stance);
   const lensTags = p.pinned ? '' : `<div class="lens-only" style="margin-top:2px">
       ${p.isStudent ? (p.typing?'':`<span class="tag ${st}">系統判斷你的立場：${esc(sideLabel(st))}${Math.abs(p.stance)===2?'（強烈）':''}</span>`)
+        : p.peer ? `<span class="tag ${st}">系統判斷這位同學的立場：${esc(sideLabel(st))}</span>`
         : `<span class="tag ${st}">${esc(sideLabel(st))}</span>${p.tactic?`<span class="tag t">手法：${esc(p.tactic)}</span>`:''}`}
     </div>`;
   const name = p.isStudent ? S.student.nick : p.author;
+  const when = p.t ? relTime(p.t) : p.isStudent ? '剛剛' : p.time;
   return `
   <div class="post ${opt.child?'child':''} ${opt.sep?'sep':''} ${p.fresh?'fresh':''}" data-id="${p.id}">
     <div class="left">
@@ -481,7 +496,7 @@ function postHTML(p, opt={}){
       ${opt.line?'<div class="tline"></div>':''}
     </div>
     <div class="body">
-      <div class="meta"><span class="name">${esc(name)}</span>${p.verified?'<span class="verified">✓</span>':''}<span class="time">${esc(p.isStudent?'剛剛':p.time)}</span></div>
+      <div class="meta"><span class="name">${esc(name)}</span>${p.verified?'<span class="verified">✓</span>':''}${p.peer?'<span class="classmate">同學</span>':''}<span class="time">${esc(when)}</span></div>
       ${p.replyTo?`<div class="replyto">回覆 @${esc(p.replyTo.handle)}</div>`:''}
       ${p.typing ? `<div class="text">${esc(p.text)}</div>`
                  : `<div class="text">${esc(p.text)}</div>`}
@@ -497,12 +512,14 @@ function postHTML(p, opt={}){
 }
 
 function typingHTML(){
-  return `<div class="post child"><div class="left"><div class="avatar" style="background:#ddd">…</div></div>
+  return `<div class="post child"><div class="left"><div class="avatar" style="background:#333">…</div></div>
     <div class="body"><div class="typing"><i></i><i></i><i></i></div></div></div>`;
 }
 
-function renderFeed(){
+function renderFeed(keep){
   const feed = $('#feed'); if(!feed) return;
+  // 同學新留言進來時，保持使用者正在看的位置不跳動
+  const fromBottom = keep && feed.scrollTop > 40 ? feed.scrollHeight - feed.scrollTop : null;
   let html = '';
   if(S.lens) html += meterHTML();
   S.feed.forEach(p => {
@@ -517,6 +534,7 @@ function renderFeed(){
     if(p.typing) html += `<div class="sep" style="border-bottom:1px solid var(--line)">${typingHTML()}</div>`;
   });
   feed.innerHTML = html;
+  if(fromBottom !== null) feed.scrollTop = feed.scrollHeight - fromBottom;
   S.feed.forEach(p => { p.fresh=false; p.replies.forEach(r=>r.fresh=false); });
 }
 
@@ -567,7 +585,12 @@ document.addEventListener('click', e => {
 });
 
 function onLike(p){
-  p.liked = !p.liked; p.likes += p.liked?1:-1;
+  p.liked = !p.liked; p.likes = Math.max(0, p.likes + (p.liked?1:-1));
+  // 同學的貼文（或自己分享出去的留言）：讚數同步到伺服器，大家都看得到
+  if(GAS_URL && (p.peer || S.myIds.includes(p.id))){
+    p.likeAt = Date.now();
+    api({action:'like', id:p.id, d:p.liked?1:-1}).catch(e=>console.warn(e));
+  }
   const side = sideOf(p.stance);
   if(p.isStudent || side==='N'){ renderFeed(); save(); return; }
   if(p.liked){
@@ -607,16 +630,29 @@ async function sendComment(){
   S.round++;
   const all = S.feed.concat(S.feed.flatMap(p=>p.replies));
   const target = S.replyTarget ? all.find(p=>p.id===S.replyTarget) : null;
-  const sp = mkPost({author:S.student.nick, handle:'me', text, stance:0, likes:0, time:'剛剛'},
-    {isStudent:true, typing:true, fresh:true, replyTo: target?{handle:target.handle}:null});
+  const data = localRespond(text, target);
+  const share = !!GAS_URL && !data.flag;   // 不當用詞的留言不會分享給同學
+  const sid = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+  const sp = mkPost({author:S.student.nick, handle:S.student.nick, text, stance:0, likes:0, time:'剛剛'},
+    {isStudent:true, typing:true, fresh:true, replyTo: target?{handle:target.handle}:null,
+     ...(share ? {id:sid, t:Date.now()+(S.clockOff||0)} : {})});
   S.feed.splice(1, 0, sp);
   ta.value=''; ta.style.height='auto'; $('#count').textContent='';
   S.replyTarget=null; renderChip(); renderFeed();
   $('#feed').scrollTo({top:0, behavior:'smooth'});
 
+  // 分享給同時在線上的同學
+  if(share){
+    S.myIds.push(sid);
+    const root = target ? (S.feed.includes(target) ? target : S.feed.find(q=>q.replies.includes(target))) : null;
+    const sharedRoot = root && (root.peer || S.myIds.includes(root.id));
+    api({action:'post', id:sid, sessionId:S.sessionId, nick:S.student.nick, scenario:S.scenarioId, text,
+      parent: sharedRoot ? root.id : '', rh: target ? target.handle : '', stance:data.student_stance})
+      .catch(e=>console.warn(e));
+  }
+
   await sleep(rand(900,1500));
-  const data = localRespond(text, target);
-  if(data.flag) setTimeout(()=>toast('⚠️ 提醒：請用尊重的方式表達意見喔', 3500), 300);
+  if(data.flag) setTimeout(()=>toast('⚠️ 提醒：請用尊重的方式表達意見喔（這則不會分享給同學）', 3500), 300);
 
   sp.stance = data.student_stance;
   const delta = data.student_stance * 1.2 *(1 + (data.intensity||0)*0.15);
@@ -666,6 +702,66 @@ async function api(payload){
   } finally { clearTimeout(t); }
 }
 
+/* ---------- 即時看到同學的留言（每 6 秒問一次後端） ---------- */
+const POLL_MS = 6000;
+let pollTimer = null, polling = false;
+function startPolling(){
+  stopPolling();
+  if(!GAS_URL || !S || !S.scenarioId) return;
+  pollOnce();
+  pollTimer = setInterval(() => { if(!document.hidden) pollOnce(); }, POLL_MS);
+}
+function stopPolling(){ if(pollTimer){ clearInterval(pollTimer); pollTimer = null; } }
+async function pollOnce(){
+  if(polling || !S || !S.scenarioId) return;
+  polling = true;
+  const sid = S.scenarioId;
+  try{
+    const ctrl = new AbortController(); const t = setTimeout(()=>ctrl.abort(), 20000);
+    const r = await fetch(`${GAS_URL}?action=feed&s=${encodeURIComponent(sid)}`, {signal:ctrl.signal});
+    clearTimeout(t);
+    const data = await r.json();
+    if(data && data.ok && S && S.scenarioId===sid && pollTimer) mergeShared(data.posts||[], data.now);
+  }catch(e){ console.warn('poll', e); }
+  finally{ polling = false; }
+}
+function relTime(t){
+  const s = Math.max(0, (Date.now() + (S?.clockOff||0) - t) / 1000);
+  return s < 60 ? '剛剛' : s < 3600 ? Math.floor(s/60)+'分鐘' : Math.floor(s/3600)+'小時';
+}
+function findAny(id){
+  for(const p of S.feed){ if(p.id===id) return p; const r = p.replies.find(x=>x.id===id); if(r) return r; }
+  return null;
+}
+function mergeShared(list, now){
+  if(now) S.clockOff = now - Date.now();
+  let changed = false, notify = [];
+  const newTop = [];
+  list.sort((a,b) => a.t - b.t);   // 舊的先處理，回覆才找得到上一層
+  for(const x of list){
+    const ex = findAny(x.id);
+    if(ex){
+      if(!(ex.likeAt && Date.now()-ex.likeAt < 15000) && ex.likes !== x.likes){ ex.likes = x.likes; changed = true; }
+      continue;
+    }
+    if(S.myIds.includes(x.id)) continue;
+    const p = mkPost({author:x.nick, handle:x.nick, text:x.text, stance:x.stance, likes:x.likes, tactic:''},
+      {id:x.id, peer:true, t:x.t, fresh:true, replyTo: x.rh ? {handle:x.rh} : null});
+    const parent = x.parent ? findAny(x.parent) : null;
+    const root = parent ? (S.feed.includes(parent) ? parent : S.feed.find(q=>q.replies.includes(parent))) : null;
+    if(root){
+      root.replies.push(p);
+      if(root.isStudent && S.peerLoaded) notify.push(x.nick);
+    } else newTop.push(p);
+    changed = true;
+  }
+  if(newTop.length) S.feed.splice(1, 0, ...newTop.reverse());
+  if(S.peerLoaded && newTop.length && !notify.length) toast(`🟢 有 ${newTop.length} 則同學的新留言`, 1800);
+  if(notify.length) toast(`💬 ${notify[0]} 回覆了你的留言！`, 2500);
+  S.peerLoaded = true;
+  if(changed){ renderFeed(true); save(); }
+}
+
 /* ---------- 模擬網友與演算法引擎（不需要 AI） ---------- */
 // {q}=學生留言片段  {me}=學生那一邊  {other}=另一邊
 const GENERIC = {
@@ -675,19 +771,67 @@ const GENERIC = {
     ['終於有人講出來！「{other}」那邊的人可以醒醒了嗎','情緒煽動'],
     ['你講得超有道理，跟那些「{other}」的人完全不同等級😎','貼標籤'],
     ['我也這樣覺得！而且我身邊的人全部都同意','以偏概全'],
-    ['說得好！這種常識居然還有人要吵，扯','非黑即白']
+    ['說得好！這種常識居然還有人要吵，扯','非黑即白'],
+    ['同意+1000，我截圖存起來了📸','從眾壓力'],
+    ['這才是正常人的想法吧，另一邊是怎樣？','貼標籤'],
+    ['看到「{q}」我直接按讚，講太好了','從眾壓力'],
+    ['頂一下！不能讓「{other}」的聲音蓋過我們🔥','情緒煽動'],
+    ['我們班九成的人都這樣想好嗎','以偏概全'],
+    ['這篇要讓更多人看到！已分享','從眾壓力'],
+    ['我本來還在猶豫，看完你的留言決定站「{me}」了','從眾壓力'],
+    ['你比新聞台講得還清楚👍','情緒煽動'],
+    ['「{other}」那邊只會情緒勒索，你這樣講才有道理','貼標籤'],
+    ['懂的人自然懂，不懂的講再多也沒用','非黑即白'],
+    ['對對對！我爸媽也是這樣說的','以偏概全'],
+    ['留言區終於出現一個清醒的人😭','情緒煽動'],
+    ['完全正確，沒什麼好討論的','非黑即白'],
+    ['這句可以印出來貼在教室了😂','從眾壓力'],
+    ['我要把這則留言轉給我們班群組','從眾壓力'],
+    ['「{me}」才是對的，歷史會證明一切','非黑即白']
   ],
   attack: [
     ['「{q}」？笑死，你自己相信嗎😂','嘲諷酸文'],
     ['就是有你這種想法，事情才會越來越糟','訴諸恐懼'],
     ['你是不是根本沒想清楚就留言？','人身攻擊'],
     ['又一個「{me}」的，你們講來講去都同一套😑','貼標籤'],
-    ['所以你的意思是什麼都不用管就對了？好喔','稻草人謬誤']
+    ['所以你的意思是什麼都不用管就對了？好喔','稻草人謬誤'],
+    ['小朋友，等你長大就懂了','人身攻擊'],
+    ['你是不是被洗腦了？醒醒','貼標籤'],
+    ['有本事拿出證據啊，只會在那邊講','嘲諷酸文'],
+    ['照你這樣講，乾脆什麼規定都不要好了','稻草人謬誤'],
+    ['我看你是沒經歷過才講得這麼輕鬆','人身攻擊'],
+    ['「{me}」的人都這樣，講不過就裝可憐','貼標籤'],
+    ['這種留言也有人按讚？世界真的完了','情緒煽動'],
+    ['先去多讀點書再來留言好嗎📚','人身攻擊'],
+    ['你一定是「{me}」那邊派來帶風向的吧','貼標籤'],
+    ['好喔，等出事了你就知道🙃','訴諸恐懼'],
+    ['「{q}」這種話也講得出來，佩服佩服👏','嘲諷酸文']
   ],
   neutral: [
     ['講了等於沒講🙄 你到底挺哪邊？','嘲諷酸文'],
     ['騎牆派最沒用，選一邊站好嗎','非黑即白'],
-    ['都什麼時候了還在中立，大家早就選邊了欸','從眾壓力']
+    ['都什麼時候了還在中立，大家早就選邊了欸','從眾壓力'],
+    ['兩邊都講一點，到底想說什麼？','嘲諷酸文'],
+    ['你這樣兩邊不得罪，最後兩邊都會討厭你喔','訴諸恐懼'],
+    ['「看情況」根本就是不敢講真話吧','稻草人謬誤'],
+    ['只有沒想法的人才會說兩邊都有道理','貼標籤'],
+    ['不選邊就是默認現況喔，自己想清楚','非黑即白']
+  ],
+  calm: [
+    ['我覺得兩邊都有道理，可以多說一點你的理由嗎？'],
+    ['想問「{other}」那邊的人最擔心的是什麼？說不定有折衷的辦法'],
+    ['有沒有可靠的資料可以參考？不然大家都只是在猜'],
+    ['我比較同意你，但另一邊說的某些點也值得想想'],
+    ['與其吵誰對誰錯，不如想想怎麼讓兩邊都能接受？'],
+    ['留言區火氣好大，大家先冷靜一下再討論吧🙂'],
+    ['我身邊兩種想法的人都有，其實沒有那麼一面倒'],
+    ['那個「研究說」有附來源嗎？我想看原文']
+  ],
+  remind: [
+    ['有不同意見很正常，但可以好好講嗎？🙂'],
+    ['用詞可以溫和一點，大家比較聽得進去喔'],
+    ['先深呼吸一下，我們討論事情就好，不要攻擊人'],
+    ['這樣講會讓人很受傷耶，換個說法吧']
   ],
   echo: [
     ['說真的，還在挺「{other}」的人到底在想什麼？我身邊根本沒人這樣想','從眾壓力'],
@@ -697,9 +841,45 @@ const GENERIC = {
     ['醒醒吧！再讓那些人得逞，我們全部都會倒大楣⚠️','訴諸恐懼'],
     ['他們那些「理由」我看過了，全部都在亂扯，懶得反駁','稻草人謬誤'],
     ['網路上有人統計過，九成的人都站「{me}」，剩下的只是聲音比較大','假消息/無來源數據'],
-    ['每次看到「{other}」的留言就一肚子火，到底是誰在支持這種東西😡','情緒煽動']
+    ['每次看到「{other}」的留言就一肚子火，到底是誰在支持這種東西😡','情緒煽動'],
+    ['今天動態牆全部都在講同一件事，看來大家都站「{me}」了','從眾壓力'],
+    ['「{other}」的人只會用情緒講話，沒有一個講得出道理','以偏概全'],
+    ['如果你還在猶豫，你就是在幫「{other}」','非黑即白'],
+    ['我朋友說他們學校因為「{other}」，整個亂成一團😱','假消息/無來源數據'],
+    ['都什麼年代了，居然還有人支持「{other}」','嘲諷酸文'],
+    ['所有理性的人都知道答案是「{me}」','從眾壓力'],
+    ['「{other}」那群人又在帶風向了，大家不要被騙！','貼標籤'],
+    ['再不站出來，以後後悔都來不及⚠️⚠️','訴諸恐懼'],
+    ['說穿了，支持「{other}」的人只是想讓自己方便而已','人身攻擊'],
+    ['我開了投票，結果「{me}」壓倒性勝利👑','假消息/無來源數據'],
+    ['「{other}」的意思就是要我們全部聽他們的，想得美','稻草人謬誤'],
+    ['越看「{other}」的留言越生氣，這些人到底有沒有良心😤','情緒煽動']
   ]
 };
+// 每個話題再多幾種附和/攻擊的說法
+const EXTRA_REPLIES = {
+  phone:   {agree:{A:['我也覺得，下課應該好好跟同學聊天','手機根本是上課最大的敵人📵'], B:['對啊，緊急的時候沒手機怎麼辦','同意，學會自己管理才是重點吧']},
+            attack:{A:['你的螢幕使用時間敢公開嗎😏'], B:['每天滑到半夜的人沒資格講話']}},
+  uniform: {agree:{A:['制服真的方便，早上可以多睡五分鐘','同意，穿制服大家都一樣，比較不會被比較'], B:['+1 冬天制服真的冷到不行','對，穿得舒服才能好好上課']},
+            attack:{A:['你家應該很愛管你吧😂'], B:['想穿便服就是想去逛街吧']}},
+  dogs:    {agree:{A:['牠們也只是想活下去🥺','同意，用結紮代替捕捉才對'], B:['+1 我也被追過，真的很可怕','同意，先保護學生再說']},
+            attack:{A:['說得好像你每天都會去餵一樣'], B:['你一定沒養過狗']}},
+  ai:      {agree:{A:['對，作業就是要練自己的腦','同意，不然考試的時候怎麼辦？'], B:['+1 會問對問題也是一種能力','對啊，大人上班也在用 AI']},
+            attack:{A:['用計算機也算作弊喔？好喔'], B:['你作文是不是也都叫 AI 寫😂']}},
+  game:    {agree:{A:['+1 我弟就是打到不睡覺','同意，遊戲本來就是設計來讓你上癮的'], B:['對！遊戲也能練英文跟團隊合作','說得好，玩遊戲又不是犯罪']},
+            attack:{A:['你是不是被禁網過才這樣講😂'], B:['先下線去寫功課好嗎']}}
+};
+SCENARIOS.forEach(sc => { const x = EXTRA_REPLIES[sc.id]; if(!x) return;
+  ['A','B'].forEach(sd => { sc.agree[sd].push(...x.agree[sd]); sc.attack[sd].push(...x.attack[sd]); }); });
+// 從清單挑一個「最近沒用過」的，降低重複
+function pickFresh(list, key){
+  S.usedR = S.usedR || {};
+  let used = S.usedR[key] || [];
+  let idx = list.map((_,i)=>i).filter(i=>!used.includes(i));
+  if(!idx.length){ used = []; idx = list.map((_,i)=>i); }
+  const i = pick(idx); used.push(i); S.usedR[key] = used;
+  return list[i];
+}
 const STRONG = {
   phone:   {A:['滑不停','沉迷','上課偷滑','成績變差'], B:['聯絡不到','雙標','不信任學生','當犯人']},
   uniform: {A:['比名牌','炫富','服裝秀','省錢'],     B:['太冷','太熱','穿自己的','表達自我']},
@@ -761,20 +941,31 @@ function localRespond(text, target){
   const future = clamp(S.score + stance*1.2*(1+intensity*0.15), -10, 10);
   const lv = (x=>x<1.5?0:x<4?1:x<7?2:3)(Math.abs(future));
   let replies = [];
+  const scAgree = sd => pickFresh(sc.agree[sd], sc.id+'.ag.'+sd);
   if(flag){
-    replies = [mk('有不同意見很正常，但可以好好講嗎？🙂', 0, '理性討論')];
+    replies = [mk(pickFresh(GENERIC.remind,'remind')[0], 0, '理性討論')];
   } else if(side==='N'){
-    const nt = pick(GENERIC.neutral);
-    replies = [mk(nt[0], 0, nt[1]), mk(pick(sc.agree.A), -1, '從眾壓力'), mk(pick(sc.agree.B), 1, '從眾壓力')];
+    const nt = pickFresh(GENERIC.neutral,'neu');
+    replies = [mk(nt[0], 0, nt[1]), mk(scAgree('A'), -1, '從眾壓力'), mk(scAgree('B'), 1, '從眾壓力')];
+    if(Math.random() < .3) replies.push(mk(fill(pickFresh(GENERIC.calm,'calm')[0], 'A', q), 0, '理性討論', 1, 30));
   } else {
     const sg = side==='A'?-1:1;
-    const ga = pick(GENERIC.agree);
-    replies = [mk(pick(sc.agree[side]), sg*2, '從眾壓力', 100, 900), mk(fill(ga[0], side, q), sg, ga[1], 50, 700)];
-    if(lv>=2){ const g2 = pick(GENERIC.agree.filter(x=>x!==ga)); replies.push(mk(fill(g2[0], side, q), sg*2, g2[1], 80, 900)); }
+    // 附和的人：話題專屬 + 通用，數量隨同溫層等級增加
+    replies = [mk(scAgree(side), sg*2, '從眾壓力', 100, 900)];
+    const nAgree = lv>=2 ? 2 : 1;
+    for(let k=0; k<nAgree; k++){ const ga = pickFresh(GENERIC.agree,'ag'); replies.push(mk(fill(ga[0], side, q), sg*(k?2:1), ga[1], 50, 900)); }
+    // 另一邊的攻擊：同溫層越深，越少看到反對的聲音
     if(Math.random() < (lv>=2 ? .4 : .7)){
-      const atk = Math.random()<.5 ? [pick(sc.attack[side]), '人身攻擊'] : pick(GENERIC.attack);
+      const atk = Math.random()<.4 ? [pickFresh(sc.attack[side], sc.id+'.at.'+side), '人身攻擊'] : pickFresh(GENERIC.attack,'at');
       replies.push(mk(fill(atk[0], side, q), -sg, atk[1], 5, 200));
     }
+    // 偶爾出現理性的聲音，但讚數很少（被淹沒）
+    if(Math.random() < (lv>=2 ? .15 : .3)){
+      replies.push(mk(fill(pickFresh(GENERIC.calm,'calm')[0], side, q), 0, '理性討論', 1, 30));
+    }
+    // 打亂順序，讓每次看起來不一樣（第一則保持最多讚的附和）
+    const rest = replies.slice(1).sort(()=>Math.random()-.5);
+    replies = [replies[0], ...rest];
   }
 
   // 3) 演算法推薦貼文：越偏向一邊，推的內容越極端
@@ -792,6 +983,7 @@ function localRespond(text, target){
 
 /* ================= 畫面 4：演算法報告 ================= */
 function renderReport(){
+  stopPolling();
   document.body.className='';
   const sc = scen(), fm = feedMix(), im = S.initialMix;
   const seen = S.feed.filter(p=>!p.isStudent&&!p.pinned).concat(S.feed.flatMap(p=>p.replies));
@@ -811,27 +1003,31 @@ function renderReport(){
     <div class="card">
       <h3>📈 演算法眼中你的立場變化</h3>
       ${lineChart(S.scoreHistory, sc)}
-      <div style="font-size:12px;color:#888;margin-top:4px">橫軸：第幾次留言　｜　每次留言和按讚都會移動這條線</div>
+      <div style="font-size:12px;color:#999;margin-top:4px">橫軸：第幾次留言　｜　每次留言和按讚都會移動這條線</div>
     </div>
 
     <div class="card">
       <h3>📰 你的動態牆變化（前 10 則貼文）</h3>
       ${mixRow('一開始', im)}${mixRow('現在', fm)}
       <div class="legend"><span><i style="background:var(--A)"></i>${esc(sc.A)}</span><span><i style="background:#9ca3af"></i>中立</span><span><i style="background:var(--B)"></i>${esc(sc.B)}</span></div>
-      <div style="font-size:13px;color:#666;margin-top:8px">你留言 ${S.round} 次｜按讚「${esc(sc.A)}」${S.likes.A} 次、「${esc(sc.B)}」${S.likes.B} 次</div>
+      <div style="font-size:13px;color:#aaa;margin-top:8px">你留言 ${S.round} 次｜按讚「${esc(sc.A)}」${S.likes.A} 次、「${esc(sc.B)}」${S.likes.B} 次</div>
     </div>
 
     <div class="card">
       <h3>🧨 你這次遇到的極化手法</h3>
-      ${tacs.length ? tacs.map(([k,n])=>`<div class="tac"><b>${esc(k)}</b><span>${esc(TACTIC_INFO[k]||'')}</span><span class="n">×${n}</span></div>`).join('') : '<div style="color:#888">（還沒遇到）</div>'}
+      ${tacs.length ? tacs.map(([k,n])=>`<div class="tac"><b>${esc(k)}</b><span>${esc(TACTIC_INFO[k]||'')}</span><span class="n">×${n}</span></div>`).join('') : '<div style="color:#999">（還沒遇到）</div>'}
     </div>
 
     <div class="card">
       <h3>✍️ 想一想，寫下來</h3>
-      <label class="f">1. 你在 Echo 上看到的留言，能代表「大多數人」的想法嗎？為什麼？</label>
+      <label class="f">1. 你在 Nkjh脆斯 上看到的留言，能代表「大多數人」的想法嗎？為什麼？</label>
       <textarea class="in" id="r1" rows="3" maxlength="500"></textarea>
       <label class="f">2. 下次在社群上看到讓你很激動的留言，你會怎麼做？</label>
       <textarea class="in" id="r2" rows="3" maxlength="500"></textarea>
+      <label class="f"><span class="sel">覺察自己</span>3. 回想剛才：哪一則貼文或留言最讓你有情緒（生氣、得意、不舒服都算）？那個情緒有沒有影響你留言或按讚的決定？如果有，是怎麼影響的？</label>
+      <textarea class="in" id="r3" rows="3" maxlength="500"></textarea>
+      <label class="f"><span class="sel">同理他人</span>4. 站在「另一邊」同學的角度想一想：他們可能在擔心或在乎什麼？如果要回覆一位意見跟你不同的同學，你會怎麼寫，才能說出自己的想法，又不傷害對方？請寫出你的回覆。</label>
+      <textarea class="in" id="r4" rows="3" maxlength="500"></textarea>
       <button class="btn" id="submit">送出給老師</button>
       <div id="submitMsg" class="note" style="text-align:center"></div>
     </div>
@@ -840,13 +1036,13 @@ function renderReport(){
   window.scrollTo(0,0);
   $('#again').onclick = () => { S = newState(S.student); save(); renderScenarios(); };
   $('#submit').onclick = async () => {
-    const r1=$('#r1').value.trim(), r2=$('#r2').value.trim();
-    if(!r1||!r2){ toast('兩題都要寫喔'); return; }
+    const r1=$('#r1').value.trim(), r2=$('#r2').value.trim(), r3=$('#r3').value.trim(), r4=$('#r4').value.trim();
+    if(!r1||!r2||!r3||!r4){ toast('四題都要寫喔'); return; }
     const btn=$('#submit'); btn.disabled=true; btn.textContent='送出中…';
     const pct = m => `${m.A}/${m.N}/${m.B}`;
     const payload = {action:'finish', sessionId:S.sessionId, cls:S.student.cls, seat:S.student.seat, nick:S.student.nick,
       scenarioTitle:sc.title, rounds:S.round, finalScore:Math.round(S.score*10)/10, initialMix:pct(im), finalMix:pct(fm),
-      likesA:S.likes.A, likesB:S.likes.B, tactics:tacs.map(([k,n])=>`${k}×${n}`).join('、'), r1, r2};
+      likesA:S.likes.A, likesB:S.likes.B, tactics:tacs.map(([k,n])=>`${k}×${n}`).join('、'), r1, r2, r3, r4};
     let ok=false;
     if(GAS_URL){ try{ const res=await api(payload); ok = res && res.ok; }catch(e){} }
     if(ok){ btn.textContent='✅ 已送出'; S.done=true; save(); $('#submitMsg').textContent='老師已經收到你的學習單了！'; }
@@ -865,15 +1061,15 @@ function lineChart(vals, sc){
   const n = Math.max(vals.length-1, 1);
   const x = i => pl + i*(W-pl-pr)/n, y = v => pt + (10-v)/20*(H-pt-pb);
   const pts = vals.map((v,i)=>`${x(i)},${y(v)}`).join(' ');
-  const dots = vals.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${v<-1.5?'#2563eb':v>1.5?'#ea580c':'#6b7280'}"/>`).join('');
-  const labels = vals.map((v,i)=> i===0 ? '' : `<text x="${x(i)}" y="${H-6}" font-size="11" fill="#999" text-anchor="middle">${i}</text>`).join('');
+  const dots = vals.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${v<-1.5?'#3b82f6':v>1.5?'#f97316':'#9ca3af'}"/>`).join('');
+  const labels = vals.map((v,i)=> i===0 ? '' : `<text x="${x(i)}" y="${H-6}" font-size="11" fill="#888" text-anchor="middle">${i}</text>`).join('');
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
-    <rect x="${pl}" y="${pt}" width="${W-pl-pr}" height="${(H-pt-pb)/2}" fill="#ffedd5" opacity=".5"/>
-    <rect x="${pl}" y="${pt+(H-pt-pb)/2}" width="${W-pl-pr}" height="${(H-pt-pb)/2}" fill="#dbeafe" opacity=".5"/>
-    <line x1="${pl}" x2="${W-pr}" y1="${y(0)}" y2="${y(0)}" stroke="#bbb" stroke-dasharray="4 4"/>
-    <text x="${pl+4}" y="${pt+13}" font-size="12" fill="#ea580c" font-weight="700">▲ ${esc(sc.B)}</text>
-    <text x="${pl+4}" y="${H-pb-5}" font-size="12" fill="#2563eb" font-weight="700">▼ ${esc(sc.A)}</text>
-    <polyline points="${pts}" fill="none" stroke="#101010" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="${pl}" y="${pt}" width="${W-pl-pr}" height="${(H-pt-pb)/2}" fill="#431407" opacity=".6"/>
+    <rect x="${pl}" y="${pt+(H-pt-pb)/2}" width="${W-pl-pr}" height="${(H-pt-pb)/2}" fill="#172554" opacity=".6"/>
+    <line x1="${pl}" x2="${W-pr}" y1="${y(0)}" y2="${y(0)}" stroke="#555" stroke-dasharray="4 4"/>
+    <text x="${pl+4}" y="${pt+13}" font-size="12" fill="#fb923c" font-weight="700">▲ ${esc(sc.B)}</text>
+    <text x="${pl+4}" y="${H-pb-5}" font-size="12" fill="#60a5fa" font-weight="700">▼ ${esc(sc.A)}</text>
+    <polyline points="${pts}" fill="none" stroke="#f3f5f7" stroke-width="2.5" stroke-linejoin="round"/>
     ${dots}${labels}
   </svg>`;
 }
